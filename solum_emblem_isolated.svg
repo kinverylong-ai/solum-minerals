@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-60 -60 120 120">
+  <!-- Left wing -->
+  <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z" fill="#ffffff"/>
+  <!-- Right wing -->
+  <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z" fill="#ffffff"/>
+  <!-- Floating nucleus -->
+  <circle cx="0" cy="-14" r="4.5" fill="#ffffff"/>
+</svg>

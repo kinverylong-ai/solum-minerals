@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#22261c"/>
+  
+  <g fill="#e4e8dc" transform="translate(50,50)">
+    <!-- Left sweeping leaf -->
+    <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z" fill="#f5ebdf"/>
+    <!-- Right sweeping leaf -->
+    <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z" fill="#c2cdae"/>
+    <!-- Floating mineral nucleus -->
+    <circle cx="0" cy="-14" r="4.5" fill="#f5ebdf"/>
+  </g>
+
+</svg>

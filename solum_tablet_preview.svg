@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#22261c"/>
+  <!-- Tablet base squircle -->
+  <rect x="75" y="75" width="250" height="250" rx="60" fill="#2c3224" stroke="#3d4732" stroke-width="4"/>
+  <rect x="95" y="95" width="210" height="210" rx="50" fill="none" stroke="#1f241a" stroke-width="3"/>
+  <!-- Debossed Solum emblem -->
+  <g transform="translate(200, 202) scale(1.6)">
+    <!-- Drop shadow -->
+    <g fill="#12150f" transform="translate(2, 3)">
+      <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/>
+      <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z"/>
+      <circle cx="0" cy="-14" r="4.5"/>
+    </g>
+    <!-- Cavity base -->
+    <g fill="#181c14">
+      <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/>
+      <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z"/>
+      <circle cx="0" cy="-14" r="4.5"/>
+    </g>
+    <!-- Bevel highlight -->
+    <g stroke="rgba(130, 160, 105, 0.45)" stroke-width="1" fill="none">
+      <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/>
+      <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z"/>
+      <circle cx="0" cy="-14" r="4.5"/>
+    </g>
+  </g>
+</svg>

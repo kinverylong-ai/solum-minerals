@@ -1,0 +1,11 @@
+*.py
+*.log
+scratch_*
+test_*
+orig_*
+original_*
+cleaned_*
+remaining_*
+frame_*.avif
+assets/video*.mp4
+.vercel

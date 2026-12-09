@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/sustainability", "destination": "/sustainability.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms-of-use", "destination": "/terms-of-use.html" },
+    { "source": "/blog-posts/:match*", "destination": "/blog.html" }
+  ]
+}

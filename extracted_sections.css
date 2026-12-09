@@ -1,0 +1,963 @@
+.text-16-regular.hero-product-description.green{
+  color:var(--heading-color);
+}
+
+.carbon-cost{
+  background-color:var(--beige);height:100vh;
+}
+
+.carbon-cost-wrap{
+  grid-column-gap:0px;grid-row-gap:0px;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;height:100%;display:grid;
+}
+
+.carbon-content{
+  height:100%;padding:3.13em var(--padding-web)3.13em 3.13em;border-bottom:1px solid #4e553833;flex-flow:column;justify-content:space-between;align-items:flex-start;display:flex;
+}
+
+.carbon-description{
+  grid-column-gap:2.63em;grid-row-gap:2.63em;flex-flow:column;justify-content:flex-start;align-items:flex-start;width:32.9em;display:flex;
+}
+
+.potato-img{
+  object-fit:cover;width:100%;height:120vh;
+}
+
+.products{
+  padding:6em var(--padding-web)15em;background-color:var(--beige);
+}
+
+.products-heading-wrap{
+  justify-content:space-between;align-items:flex-end;display:flex;
+}
+
+.products-items{
+  grid-column-gap:1.88em;grid-row-gap:1.88em;grid-template-rows:auto;grid-template-columns:1fr 1fr 1fr;grid-auto-columns:1fr;margin-top:12em;display:grid;
+}
+
+.products-heading{
+  width:44.25em;
+}
+
+.product-item{
+  background-color:var(--green-light);border-radius:.4em;justify-content:center;align-items:flex-end;height:23.88em;padding:1.25em;text-decoration:none;display:flex;position:relative;
+}
+
+.product-link{
+  z-index:2;background-color:#ffffff1a;border-radius:.13em;justify-content:center;align-items:center;width:3.38em;height:3.38em;display:flex;position:absolute;inset:.63em .63em auto auto;
+}
+
+.product-image{
+  z-index:1;width:20em;position:absolute;top:-10em;
+}
+
+.product-image.boxes{
+  display:none;top:-6em;
+}
+
+.product-description{
+  width:100%;
+}
+
+.field-trials{
+  background-color:var(--beige);
+}
+
+.field-trials-wrap{
+  grid-column-gap:0px;grid-row-gap:0px;border-top:1px solid #4e553833;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;display:grid;
+}
+
+.field-trials-content{
+  flex-flow:column;justify-content:space-between;align-items:flex-start;max-width:50vw;padding-top:3.13em;display:flex;overflow:hidden;
+}
+
+.field-trials-cta{
+  justify-content:flex-start;align-items:flex-end;height:57.5em;padding-bottom:3.75em;padding-left:3.75em;display:flex;position:relative;overflow:hidden;
+}
+
+.field-trials-cta_text{
+  z-index:1;grid-column-gap:1.25em;grid-row-gap:1.25em;flex-flow:column;justify-content:space-between;align-items:flex-start;display:flex;position:relative;
+}
+
+.field-trials-cta_heading{
+  width:34em;
+}
+
+.field-trials-content_heading{
+  width:31em;padding-left:var(--padding-web);grid-column-gap:1.5em;grid-row-gap:1.5em;flex-flow:column;display:flex;
+}
+
+.field-trials-content_title{
+  width:19em;
+}
+
+.field-trials-map{
+  width:100%;height:39.5em;transition:all 1s;
+}
+
+.map-wrapper{
+  justify-content:center;align-items:center;width:100%;height:100%;display:flex;position:relative;
+}
+
+.splide__arrows.splide--products{
+  position:absolute;overflow:hidden;transform:translate(-36.5em);
+}
+
+.splide.splide--products{
+  position:relative;
+}
+
+.splide__list.splide--products{
+  justify-content:flex-start;align-items:flex-end;height:40.94em;overflow:visible;
+}
+
+.splide__slide.slide--product-new{
+  background-color:#7a835f1a;border-radius:.31em;flex-flow:column;justify-content:space-between;align-items:center;width:32.13em;height:40.94em;margin-right:0;padding:1.88em 1.88em 3.5em;transition:all .4s;
+}
+
+.location-hover{
+  cursor:pointer;position:absolute;inset:auto auto 15.85em 4.5em;
+}
+
+.location-hover.bolivia{
+  bottom:32.5%;left:19.5%;
+}
+
+.location-hover.usa{
+  cursor:pointer;top:32%;bottom:auto;left:9%;
+}
+
+.location-hover.ireland{
+  justify-content:center;align-items:center;height:1.1em;display:flex;bottom:21.4em;left:23.35em;
+}
+
+.location-hover.uk{
+  top:22%;bottom:auto;left:44%;
+}
+
+.location-hover.spain{
+  justify-content:center;align-items:center;display:flex;top:31.5%;bottom:auto;left:42%;
+}
+
+.location-hover.south-africa{
+  inset:auto auto 25.5% 52.75%;
+}
+
+.location-hover.israel{
+  display:block;inset:36.8% auto auto 56.25%;
+}
+
+.location-hover.serbia{
+  justify-content:center;align-items:center;display:flex;top:28.5%;bottom:auto;left:51.5%;
+}
+
+.location-hover.pakistan{
+  display:block;inset:31.5% auto auto 66.5%;
+}
+
+.location-hover.vietnam{
+  display:block;inset:47% auto auto 84%;
+}
+
+.location-hover.ireland-new{
+  justify-content:center;align-items:center;display:flex;top:25%;bottom:auto;left:41%;
+}
+
+.location-info{
+  grid-column-gap:.6em;grid-row-gap:.6em;background-color:#7c914c;flex-flow:column;width:9.25em;height:9.25em;padding:0;display:none;position:absolute;inset:auto auto 3.6em -3em;
+}
+
+.location-info.big-gap{
+  bottom:6.7em;
+}
+
+.location-info-inside{
+  grid-column-gap:.4em;grid-row-gap:.4em;flex-flow:column;padding:1em 1em 1em 1.2em;display:flex;
+}
+
+.potato-wrap{
+  width:100%;height:100vh;display:block;position:relative;overflow:hidden;
+}
+
+.field-trials-mobile-info{
+  display:none;
+}
+
+.field-trials-science{
+  grid-column-gap:6.25em;grid-row-gap:6.25em;flex-flow:column;display:flex;
+}
+
+.field-trials-science.short-gap{
+  grid-column-gap:4em;grid-row-gap:4em;
+}
+
+.field-trials-results-cards{
+  grid-column-gap:16px;grid-row-gap:16px;grid-template-rows:auto;grid-template-columns:1fr 1fr 1fr;grid-auto-columns:1fr;display:grid;
+}
+
+.field-trials-results-card{
+  grid-column-gap:1.13em;grid-row-gap:1.13em;flex-flow:column;display:flex;
+}
+
+.field-trials-results-number{
+  background-color:#7c914c;border-radius:.19em;justify-content:center;align-items:center;width:7em;height:7em;display:flex;
+}
+
+.product-croptab-hero{
+  height:100%;padding:8em var(--padding-web)2.5em;background-image:url(https://cdn.prod.website-files.com/68b5b8542c5c0a63b1d91b3b/69257462cf93bf9673767dbd_gradient%20product.avif);background-position:50%;background-repeat:no-repeat;background-size:cover;flex-flow:column;justify-content:space-between;align-items:flex-start;display:flex;position:relative;overflow:hidden;
+}
+
+.product-croptab-hero__heading{
+  z-index:1;grid-column-gap:2.19em;grid-row-gap:2.19em;flex-flow:column;width:42.38em;display:flex;position:relative;
+}
+
+.product-buttons-wrap{
+  z-index:2;grid-column-gap:.63em;grid-row-gap:.63em;flex-flow:column;justify-content:flex-start;align-items:flex-start;display:flex;position:relative;
+}
+
+.potato-img-copy{
+  object-fit:cover;width:100%;height:100%;display:block;overflow:visible;
+}
+
+.croptab-products{
+  z-index:1;position:relative;
+}
+
+.croptab-products.bg-beige{
+  background-color:var(--beige);
+}
+
+.cta-product-wrap{
+  z-index:2;flex-flow:column;justify-content:space-between;align-items:flex-start;height:100%;padding-top:5em;padding-bottom:3.56em;display:flex;position:relative;
+}
+
+.cta-product-background{
+  z-index:1;object-fit:cover;flex:none;width:100%;height:120vh;max-height:100em;position:absolute;inset:0%;
+}
+
+.cta-product-heading{
+  width:40.94em;
+}
+
+.croptab-products-wrap{
+  height:100%;padding:5em 1.88em 5em var(--padding-web);display:flex;
+}
+
+.croptab-products-heading{
+  grid-column-gap:1.38em;grid-row-gap:1.38em;flex-flow:column;justify-content:space-between;align-items:flex-start;width:88%;display:flex;
+}
+
+.cta-product-heading-secondary{
+  grid-column-gap:4.38em;grid-row-gap:4.38em;flex-flow:column;justify-content:flex-start;align-items:flex-end;width:100%;display:flex;
+}
+
+.cta-product-heading-secondary__text{
+  grid-column-gap:2em;grid-row-gap:2em;flex-flow:column;width:38.31em;display:flex;
+}
+
+.cta-product-heading-secondary__buttons{
+  grid-column-gap:.63em;grid-row-gap:.63em;width:38.31em;display:flex;
+}
+
+.product-info{
+  grid-column-gap:16px;grid-row-gap:16px;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;width:100%;margin-top:1.25em;display:grid;
+}
+
+.product-image-lottie{
+  z-index:1;width:27.5em;position:absolute;top:-8em;
+}
+
+.product-image-lottie.boxes{
+  top:-6em;
+}
+
+.product-image-lottie.inside-card{
+  width:35.6em;inset:auto auto -1em;
+}
+
+.animated-text-n-product--wrap{
+  height:250em;position:relative;
+}
+
+.product-img{
+  width:46em;
+}
+
+.carbon-cost-new{
+  z-index:1;background-color:#f4ede6;height:100vh;position:relative;
+}
+
+.field-trials-wrap-2{
+  grid-column-gap:0px;grid-row-gap:0px;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;display:grid;
+}
+
+.overlap-croptab-product-section{
+  z-index:3;justify-content:flex-start;align-items:flex-start;min-height:104.2em;display:flex;position:sticky;top:0;
+}
+
+.potato-img-new{
+  object-fit:cover;width:100%;height:100vh;
+}
+
+.field-trials-cta_heading-2{
+  width:34.9em;
+}
+
+.carbon-content-new{
+  border-bottom:1px solid #4e553833;flex-flow:column;flex:none;justify-content:space-between;align-items:flex-start;width:50vw;height:100%;padding:3.13em 3em 3.13em 1.88em;display:flex;
+}
+
+.field-trials-new{
+  z-index:1;background-color:#f4ede6;margin-top:-5em;position:relative;
+}
+
+.overlap-product-container{
+  z-index:5;justify-content:center;align-items:flex-start;padding-top:26em;display:flex;position:absolute;inset:0%;
+}
+
+.potato-wrap-new{
+  flex:none;width:50vw;height:100vh;display:block;position:relative;overflow:hidden;
+}
+
+.carbon-cost-wrap-new{
+  grid-column-gap:0px;grid-row-gap:0px;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;justify-content:flex-end;align-items:flex-start;height:100%;display:flex;
+}
+
+.product-advantage-card{
+  -webkit-backdrop-filter:blur(1em);backdrop-filter:blur(1em);background-color:#7a835f1a;border-radius:2em;flex-flow:column;justify-content:space-between;align-items:flex-start;width:16.5em;height:16.5em;padding:1.5em;display:flex;position:absolute;
+}
+
+.product-advantage-card.card-2{
+  z-index:4;inset:auto auto 30em 16em;
+}
+
+.product-advantage-card.card-1{
+  z-index:4;inset:46.3em 16em auto auto;
+}
+
+.product-advantage-card.card-3{
+  z-index:4;inset:auto 16em 10em auto;
+}
+
+.field-trials-content_heading-2{
+  grid-column-gap:1.5em;grid-row-gap:1.5em;flex-flow:column;width:34em;padding-left:1.88em;display:flex;
+}
+
+.field-trials-cta-2{
+  justify-content:flex-start;align-items:flex-end;height:57.5em;padding-bottom:3.75em;padding-left:3.75em;display:flex;position:relative;overflow:hidden;
+}
+
+.field-trials-wrap-new{
+  grid-column-gap:0px;grid-row-gap:0px;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;display:grid;
+}
+
+.cta-product-new{
+  z-index:2;height:100vh;max-height:80em;padding-right:var(--padding-web);padding-left:var(--padding-web);position:sticky;top:0;overflow:hidden;
+}
+
+.cta-product-heading-secondary__buttons_new{
+  grid-column-gap:.63em;grid-row-gap:.63em;width:38.31em;display:flex;
+}
+
+.product-nutripeak-hero{
+  height:100%;padding:8em var(--padding-web)2.5em;background-image:url(https://cdn.prod.website-files.com/68b5b8542c5c0a63b1d91b3b/69961779823fff3de61bac24_beige%20gradient.svg);background-position:50%;background-repeat:no-repeat;background-size:cover;flex-flow:column;justify-content:space-between;align-items:flex-start;display:flex;position:relative;overflow:hidden;
+}
+
+.field-trials-list{
+  grid-column-gap:1.25em;grid-row-gap:1.25em;display:flex;overflow:scroll;
+}
+
+.field-trials-list-item{
+  background-color:#f2f3eb;border-radius:.5em;flex:none;width:23.9em;
+}
+
+.field-trials-list-item-img{
+  object-fit:cover;border-radius:.5em;width:100%;height:23em;
+}
+
+.field-trials-list-description{
+  grid-column-gap:1.3em;grid-row-gap:1.3em;justify-content:space-between;align-items:center;padding:1.25em;display:flex;
+}
+
+.field-trials-cms-info-overlay{
+  z-index:1000;justify-content:flex-end;align-items:center;display:none;position:fixed;inset:0%;
+}
+
+.field-trials-cms-info-overlay-bg{
+  background-color:#0003;display:block;position:absolute;inset:0%;
+}
+
+.field-trials-cms-info{
+  z-index:1;grid-column-gap:2em;grid-row-gap:2em;background-color:#fffefd;flex-flow:column;width:50vw;height:100vh;padding-bottom:2.8em;display:flex;position:relative;overflow:scroll;
+}
+
+.field-trials-cms-numbers-wrap{
+  grid-column-gap:1em;grid-row-gap:1em;display:flex;
+}
+
+.field-trials-cms-info_texts{
+  grid-column-gap:2em;grid-row-gap:2em;flex-flow:column;padding:2.8em;display:flex;
+}
+
+.product-elevatefeed-info{
+  grid-column-gap:16px;grid-row-gap:16px;grid-template-rows:auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;width:100%;margin-top:1.25em;display:flex;
+}
+
+.div-block-22,.product-elevatefeed-hero__description{
+  position:relative;
+}
+
+.product-elevatefeed-hero__heading{
+  z-index:1;grid-column-gap:2.19em;grid-row-gap:2.19em;flex-flow:column;width:42.38em;display:flex;position:relative;
+}
+
+.product-elevatefeed-hero{
+  height:100%;padding:8em var(--padding-web)2.5em;background-image:url(https://cdn.prod.website-files.com/68b5b8542c5c0a63b1d91b3b/69961779823fff3de61bac24_beige%20gradient.svg);background-position:50%;background-repeat:no-repeat;background-size:cover;flex-flow:column;justify-content:space-between;align-items:flex-start;display:flex;position:relative;overflow:hidden;
+}
+
+.elevatefeed-products-wrap{
+  height:100%;padding:5em 1.88em 5em var(--padding-web);display:flex;
+}
+
+.carbon-cost{
+  height:auto;
+}
+
+.carbon-cost-wrap{
+  flex-flow:column;justify-content:flex-start;align-items:flex-start;display:flex;
+}
+
+.carbon-content{
+  width:38em;padding-left:var(--padding-web);grid-column-gap:3em;grid-row-gap:3em;
+}
+
+.potato-img{
+  height:120%;overflow:visible;
+}
+
+.products{
+  padding-bottom:10em;padding-left:0;padding-right:0;
+}
+
+.products-heading-wrap{
+  padding-right:var(--padding-web);padding-left:var(--padding-web);
+}
+
+.products-items{
+  padding-top:10em;padding-right:var(--padding-web);padding-left:var(--padding-web);margin-top:0;display:flex;overflow:scroll;
+}
+
+.products-heading{
+  width:100%;
+}
+
+.product-item{
+  flex:none;width:25em;
+}
+
+.field-trials{
+  position:relative;
+}
+
+.field-trials-wrap{
+  flex-flow:column;display:flex;
+}
+
+.field-trials-content{
+  max-width:100%;
+}
+
+.field-trials-cta{
+  padding-left:var(--padding-web);border-top:1px solid #b7b8a0;
+}
+
+.map-item,.map-wrapper{
+  width:100%;
+}
+
+.splide__arrows.splide--products{
+  z-index:2;position:static;inset:auto auto 0% 0%;transform:none;
+}
+
+.splide.splide--products{
+  grid-column-gap:2em;grid-row-gap:2em;flex-flow:column;display:flex;
+}
+
+.location-hover{
+  display:block;
+}
+
+.location-hover.bolivia{
+  bottom:33.5%;left:24.5%;
+}
+
+.location-hover.usa{
+  top:33.5%;bottom:auto;left:15.5%;
+}
+
+.location-hover.uk{
+  top:24.5%;left:45%;
+}
+
+.location-hover.spain{
+  display:block;top:32.5%;left:43.5%;
+}
+
+.location-hover.south-africa{
+  display:block;bottom:27%;left:52.25%;
+}
+
+.location-hover.israel{
+  display:block;
+}
+
+.location-hover.serbia{
+  display:block;top:29%;left:51%;
+}
+
+.location-hover.pakistan{
+  display:block;top:33.5%;left:64.5%;
+}
+
+.location-hover.vietnam{
+  display:block;top:46.5%;left:78.5%;
+}
+
+.location-hover.ireland-new{
+  display:block;top:26%;left:42.5%;
+}
+
+.potato-wrap{
+  height:50em;
+}
+
+.field-trials-mobile-info{
+  z-index:7;justify-content:flex-start;align-items:flex-end;width:100%;height:100vh;display:none;position:fixed;inset:0%;
+}
+
+.field-trials-mobile-info--content{
+  z-index:2;width:100%;padding:2em var(--padding-web)4.06em;grid-column-gap:2em;grid-row-gap:2em;background-color:#7c914c;flex-flow:column;display:flex;position:relative;
+}
+
+.field-heading-small,.field-trials-results-cards,._w-500{
+  width:80%;
+}
+
+.potato-img-copy{
+  height:120%;overflow:visible;
+}
+
+.croptab-products{
+  overflow:hidden;
+}
+
+.cta-product-background{
+  height:70em;max-height:none;
+}
+
+.cta-product-heading{
+  width:27em;
+}
+
+.croptab-products-wrap{
+  grid-column-gap:5em;grid-row-gap:5em;flex-flow:column;justify-content:flex-start;align-items:flex-start;padding-bottom:10em;
+}
+
+.product-image-lottie{
+  display:none;
+}
+
+.product-img{
+  width:32em;
+}
+
+.carbon-cost-new{
+  height:auto;
+}
+
+.field-trials-wrap-2{
+  flex-flow:column;display:flex;
+}
+
+.overlap-croptab-product-section{
+  width:100%;height:100dvh;min-height:auto;
+}
+
+.potato-img-new{
+  height:120%;overflow:visible;
+}
+
+.carbon-content-new{
+  grid-column-gap:3em;grid-row-gap:3em;width:38em;padding-left:1.88em;
+}
+
+.field-trials-new{
+  position:relative;
+}
+
+.overlap-product-container{
+  padding-top:30em;
+}
+
+.field-trials-mobile-info--content-2{
+  z-index:2;grid-column-gap:2em;grid-row-gap:2em;background-color:#7c914c;flex-flow:column;width:100%;padding:2em 1.88em 4.06em;display:flex;position:relative;
+}
+
+.potato-wrap-new{
+  width:100%;height:50em;
+}
+
+.carbon-cost-wrap-new{
+  flex-flow:column;justify-content:flex-start;align-items:flex-start;display:flex;
+}
+
+.product-advantage-card.card-2{
+  width:15em;height:15em;bottom:10em;left:2em;
+}
+
+.product-advantage-card.card-1,.product-advantage-card.card-3{
+  width:15em;height:15em;right:2em;
+}
+
+.field-trials-cta-2{
+  border-top:1px solid #b7b8a0;padding-left:1.88em;
+}
+
+.field-trials-wrap-new{
+  flex-flow:column;display:flex;
+}
+
+.cta-product-new{
+  height:100vh;max-height:none;
+}
+
+.field-trials-cms-info{
+  width:90vw;
+}
+
+.elevatefeed-products-wrap{
+  grid-column-gap:5em;grid-row-gap:5em;flex-flow:column;justify-content:flex-start;align-items:flex-start;padding-bottom:10em;
+}
+
+.text-16-regular.green.opacity-60,.text-16-regular.green.caps,.text-16-regular.hero-product-description,.text-16-regular.small-description{
+  font-size:.9em;
+}
+
+.carbon-content{
+  border-bottom-style:none;width:100%;padding:4em 1em;
+}
+
+.carbon-description{
+  width:100%;
+}
+
+.potato-img{
+  object-fit:cover;flex:none;height:38em;
+}
+
+.products{
+  padding-top:4em;padding-bottom:7em;
+}
+
+.products-heading-wrap{
+  grid-column-gap:1.2em;grid-row-gap:1.2em;flex-flow:column;justify-content:space-between;align-items:flex-start;padding-left:1em;padding-right:1em;
+}
+
+.products-items{
+  grid-column-gap:1em;grid-row-gap:1em;padding-top:7em;padding-left:1em;padding-right:1em;
+}
+
+.product-item.product-1,.product-item.product-2{
+  justify-content:flex-start;align-items:flex-start;width:19em;
+}
+
+.product-item.product-3{
+  justify-content:flex-start;align-items:flex-start;width:19em;overflow:hidden;
+}
+
+.product-link{
+  width:3em;height:3em;
+}
+
+.product-image{
+  width:13em;inset:auto 0% -.7em 2.3em;
+}
+
+.product-image.boxes{
+  width:13.4em;display:block;inset:auto 0% 1em 3em;
+}
+
+.product-description{
+  width:100%;
+}
+
+.field-trials-wrap{
+  border-top-style:none;
+}
+
+.field-trials-content{
+  padding-top:0;padding-bottom:12em;
+}
+
+.field-trials-cta{
+  height:32.81em;padding-left:1em;padding-right:1em;overflow:visible;
+}
+
+.field-trials-cta_heading{
+  width:100%;
+}
+
+.field-trials-content_heading{
+  width:100%;padding-left:1em;padding-right:1em;
+}
+
+.field-trials-content_title{
+  width:auto;
+}
+
+.field-trials-map{
+  height:auto;
+}
+
+.splide__list.splide--products{
+  height:33em;
+}
+
+.splide__slide.slide--product,.splide__slide.slide--product-new{
+  width:21em;height:33em;padding:1.4em;
+}
+
+.location-hover.bolivia{
+  bottom:27%;left:16.5%;
+}
+
+.location-hover.usa{
+  top:25%;left:1%;
+}
+
+.location-hover.uk{
+  top:13%;left:53%;
+}
+
+.location-hover.spain{
+  top:26%;left:51%;
+}
+
+.location-hover.south-africa{
+  bottom:18%;left:auto;right:30%;
+}
+
+.location-hover.israel{
+  top:32.5%;left:auto;right:25%;
+}
+
+.location-hover.serbia{
+  top:21%;left:auto;right:32%;
+}
+
+.location-hover.pakistan,.location-hover.vietnam{
+  display:none;
+}
+
+.location-hover.ireland-new{
+  top:17%;left:49%;
+}
+
+.potato-wrap{
+  height:30.63em;
+}
+
+.field-trials-mobile-info{
+  display:none;
+}
+
+.field-trials-mobile-info--content{
+  grid-column-gap:2.63em;grid-row-gap:2.63em;padding:1.5em 1em 3em;
+}
+
+.field-trials-science{
+  grid-column-gap:4em;grid-row-gap:4em;
+}
+
+.field-trials-results-card{
+  grid-column-gap:.7em;grid-row-gap:.7em;
+}
+
+.field-trials-results-number{
+  width:6em;height:6em;
+}
+
+.product-croptab-hero{
+  padding-top:6em;padding-right:var(--padding-mobile);padding-left:var(--padding-mobile);grid-column-gap:2em;grid-row-gap:2em;justify-content:flex-start;align-items:flex-start;
+}
+
+.product-croptab-hero__heading{
+  grid-column-gap:1.2em;grid-row-gap:1.2em;width:100%;
+}
+
+.potato-img-copy{
+  object-fit:cover;flex:none;height:38em;
+}
+
+.cta-product-wrap{
+  padding-top:5em;padding-bottom:3em;
+}
+
+.cta-product-background{
+  height:55em;
+}
+
+.cta-product-heading{
+  width:18em;
+}
+
+.croptab-products-wrap{
+  padding-top:3em;padding-right:var(--padding-mobile);padding-left:var(--padding-mobile);
+}
+
+.croptab-products-heading{
+  grid-column-gap:1em;grid-row-gap:1em;
+}
+
+.cta-product-heading-secondary{
+  grid-column-gap:2em;grid-row-gap:2em;padding-bottom:1em;
+}
+
+.cta-product-heading-secondary__text{
+  grid-column-gap:1em;grid-row-gap:1em;width:100%;
+}
+
+.cta-product-heading-secondary__buttons{
+  width:100%;
+}
+
+.product-image-lottie{
+  width:13em;display:none;inset:auto 0% -.7em 2.3em;
+}
+
+.product-image-lottie.boxes{
+  width:13.4em;inset:auto 0% 1em 3em;
+}
+
+.product-image-lottie.inside-card{
+  width:23.1em;bottom:-1.5em;
+}
+
+.field-trials-wrap-2{
+  border-top-style:none;
+}
+
+.overlap-croptab-product-section{
+  overflow:hidden;
+}
+
+.potato-img-new{
+  object-fit:cover;flex:none;height:38em;
+}
+
+.field-trials-cta_heading-2{
+  width:100%;
+}
+
+.carbon-content-new{
+  border-bottom-style:none;width:100%;padding:4em 1em;
+}
+
+.field-trials-new{
+  margin-top:0;padding-top:3em;
+}
+
+.overlap-product-container{
+  padding-top:20em;
+}
+
+.field-trials-mobile-info--content-2{
+  grid-column-gap:2.63em;grid-row-gap:2.63em;padding:1.5em 1em 3em;
+}
+
+.potato-wrap-new{
+  height:30.63em;
+}
+
+.product-advantage-card{
+  inset:5em auto auto 1em;
+}
+
+.product-advantage-card.card-2{
+  inset:5em auto auto 17em;
+}
+
+.product-advantage-card.card-1{
+  inset:5em auto auto 1em;
+}
+
+.product-advantage-card.card-3{
+  inset:5em auto auto 33em;
+}
+
+.field-trials-content_heading-2{
+  width:100%;padding-left:1em;padding-right:1em;
+}
+
+.field-trials-cta-2{
+  height:32.81em;padding-left:1em;padding-right:1em;overflow:visible;
+}
+
+.field-trials-wrap-new{
+  border-top-style:none;
+}
+
+.cta-product-new{
+  padding-right:var(--padding-mobile);padding-left:var(--padding-mobile);
+}
+
+.cta-product-heading-secondary__buttons_new{
+  flex-flow:column;justify-content:flex-start;align-items:flex-start;width:100%;
+}
+
+.product-nutripeak-hero{
+  padding-top:6em;padding-right:var(--padding-mobile);padding-left:var(--padding-mobile);grid-column-gap:2em;grid-row-gap:2em;justify-content:flex-start;align-items:flex-start;
+}
+
+.field-trials-list-item{
+  width:19em;
+}
+
+.field-trials-list-item-img{
+  height:19em;
+}
+
+.field-trials-list-description{
+  padding:1em;
+}
+
+.field-trials-cms-info-overlay{
+  z-index:1000;
+}
+
+.field-trials-cms-info{
+  width:100vw;padding-bottom:3em;
+}
+
+.field-trials-cms-info_texts{
+  padding:3em 1em 0;
+}
+
+.product-elevatefeed-info{
+  grid-column-gap:1em;grid-row-gap:1em;flex-flow:column;justify-content:flex-start;align-items:flex-start;
+}
+
+.product-elevatefeed-hero__description{
+  flex-flow:column;justify-content:space-between;align-items:flex-start;height:100%;display:flex;
+}
+
+.product-elevatefeed-hero__heading{
+  grid-column-gap:1.2em;grid-row-gap:1.2em;width:100%;
+}
+
+.product-elevatefeed-hero{
+  width:100vw;padding-top:6em;padding-right:var(--padding-mobile);padding-left:var(--padding-mobile);grid-column-gap:2em;grid-row-gap:2em;background-image:none;justify-content:flex-start;align-items:flex-start;
+}
+
+.elevatefeed-products-wrap{
+  padding-top:5em;padding-right:var(--padding-mobile);padding-left:var(--padding-mobile);
+}

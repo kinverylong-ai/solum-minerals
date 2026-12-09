@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#22261c"/>
+  
+  <g fill="none" stroke="#f5ebdf" stroke-linecap="round" stroke-linejoin="round" transform="translate(50,50)">
+    <!-- Parabolic seed contour -->
+    <path d="M0,-36 C22,-36 36,-16 36,8 C36,28 18,40 0,40 C-18,40 -36,28 -36,8 C-36,-16 -22,-36 0,-36 Z" stroke-width="4" fill="#2a3022"/>
+    <!-- S-curve vein inside -->
+    <path d="M0,-24 C14,-24 16,-8 0,0 C-16,8 -14,24 0,24" stroke-width="4.5"/>
+    <circle cx="-10" cy="-12" r="3.5" fill="#f5ebdf" stroke="none"/>
+    <circle cx="10" cy="12" r="3.5" fill="#f5ebdf" stroke="none"/>
+  </g>
+
+</svg>

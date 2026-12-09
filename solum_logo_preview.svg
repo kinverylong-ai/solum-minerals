@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 200 60">
+  <rect width="200" height="60" fill="#303826"/>
+  <g transform="translate(25, 13)" color="#f5ebdf">
+    <svg width="150" height="34" viewBox="0 0 150 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bio-Mineral Seed Emblem -->
+  <g transform="translate(18, 17) scale(0.38)" fill="currentColor">
+    <!-- Left petal -->
+    <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/>
+    <!-- Right petal -->
+    <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z" opacity="0.85"/>
+    <!-- Floating nucleus -->
+    <circle cx="0" cy="-14" r="4.5"/>
+  </g>
+  <!-- Sleek Swiss Typography -->
+  <text x="38" y="16" font-family="'Aeonik', -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="0.12em" fill="currentColor">SOLUM</text>
+  <text x="38" y="29" font-family="'Aeonik', -apple-system, sans-serif" font-size="9" font-weight="400" letter-spacing="0.24em" fill="currentColor" opacity="0.85">MINERALS</text>
+</svg>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#22261c"/>
+  
+  <g fill="#e4e8dc" transform="translate(50,50)">
+    <!-- Top-right petal -->
+    <path d="M0,-38 C18,-38 34,-22 34,-4 C34,14 20,28 2,36 C12,24 16,12 16,-2 C16,-16 8,-28 0,-38 Z" fill="#d2d9c4"/>
+    <!-- Bottom-left petal -->
+    <path d="M0,38 C-18,38 -34,22 -34,4 C-34,-14 -20,-28 -2,-36 C-12,-24 -16,-12 -16,2 C-16,16 -8,28 0,38 Z" fill="#a8b394"/>
+    <!-- Center mineral core node -->
+    <circle cx="0" cy="0" r="5" fill="#f5ebdf"/>
+  </g>
+
+</svg>

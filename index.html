@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLUM MINERALS | Low-Carbon, High-Efficiency Bio-Fertilizers</title>
+  <meta name="description" content="Low-carbon, carbon-encapsulated bio-fertilizers and micronutrients with high nutrient use efficiency, zero leaching, and lower emissions." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="solum_logo.svg" />
+
+  <!-- Preload local fonts, hero background & video assets -->
+  <link rel="preload" href="assets/fonts/aeonik-regular.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="assets/fonts/aeonik-medium.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="assets/hero_bg.webp" as="image" />
+  <link rel="preload" href="assets/corn_clean_poster.webp" as="image" type="image/webp" />
+  <link rel="preload" href="assets/numbers_farm_clean_poster.webp" as="image" type="image/webp" />
+  <link rel="prefetch" href="assets/corn_clean.mp4" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/splide.min.css" />
+  <link rel="stylesheet" href="styles.css?v=20261003_01" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Skiper9: 5-Bar Stairs Preloader with Smooth Progress Bar
+       ========================================================================== -->
+  <div id="skiper9-preloader" class="skiper9-preloader" aria-hidden="false">
+    <div class="skiper9-stairs">
+      <div class="stair-bar"></div>
+      <div class="stair-bar"></div>
+      <div class="stair-bar"></div>
+      <div class="stair-bar"></div>
+      <div class="stair-bar"></div>
+    </div>
+    <div class="skiper9-content" id="skiper9-content">
+      <h1 class="skiper9-heading" id="skiper9-heading">
+        <span class="skiper9-word" style="--word-delay: 0.00s;">The</span>
+        <span class="skiper9-word" style="--word-delay: 0.16s;">first-ever</span>
+        <span class="skiper9-word" style="--word-delay: 0.32s;">carbon-capsule</span>
+        <span class="skiper9-word" style="--word-delay: 0.48s;">fertilizer.</span>
+        <span class="skiper9-word" style="--word-delay: 0.64s;">Period.</span>
+      </h1>
+      <div class="skiper9-meta">
+        <div class="skiper9-bar-container">
+          <div class="skiper9-bar-track">
+            <div class="skiper9-bar-fill" id="skiper9-fill"></div>
+          </div>
+          <div class="skiper9-counter" id="skiper9-counter">0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Immediate lock and smooth progress engine
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    window.isPreloaderActive = true;
+
+    (function() {
+      const preloader = document.getElementById('skiper9-preloader');
+      const fill = document.getElementById('skiper9-fill');
+      const counter = document.getElementById('skiper9-counter');
+      if (!preloader || !fill || !counter) return;
+
+      let progress = 0;
+      let animDone = false;
+      const startTime = performance.now();
+      const minDuration = 1800; // 1.8s for smooth, luxurious pacing
+
+      function updateLoader(currentTime) {
+        if (animDone) return;
+        const elapsed = currentTime - startTime;
+        const timeFraction = Math.min(elapsed / minDuration, 1.0);
+        // Smooth easeOutCubic curve
+        const curve = 1 - Math.pow(1 - timeFraction, 2.5);
+        const targetProgress = Math.min(100, Math.round(curve * 100));
+
+        if (targetProgress > progress) {
+          progress = targetProgress;
+        }
+
+        fill.style.width = progress + '%';
+        counter.textContent = progress + '%';
+
+        if (progress >= 100 && elapsed >= minDuration) {
+          animDone = true;
+          setTimeout(() => {
+            preloader.classList.add('revealing');
+
+            // Trigger hero text entrance animation right as stairs open!
+            window.__heroShouldPlay = true;
+            if (typeof window.playHeroTextAnimation === 'function') {
+              window.playHeroTextAnimation();
+            }
+
+            // Warm and start background videos as stairs open
+            warmVideos();
+
+            setTimeout(() => {
+              preloader.classList.add('done');
+              document.documentElement.style.overflow = '';
+              document.body.style.overflow = '';
+              window.isPreloaderActive = false;
+              warmVideos();
+              if (window.lenis) {
+                window.lenis.start();
+              }
+              if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.refresh();
+              }
+            }, 1200);
+          }, 140);
+          return;
+        }
+
+        requestAnimationFrame(updateLoader);
+      }
+
+      requestAnimationFrame(updateLoader);
+
+      // Pre-warm and buffer videos immediately while preloader is active
+      function warmVideos() {
+        document.querySelectorAll('.farmer-video').forEach(v => {
+          v.muted = true;
+          v.defaultMuted = true;
+          const p = v.play();
+          if (p !== undefined) {
+            p.catch(() => {});
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', warmVideos);
+      } else {
+        warmVideos();
+      }
+
+      // Viewport observer: ensure immediate active decoding 300px before scrolling into view
+      if ('IntersectionObserver' in window) {
+        const vidObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const v = entry.target.querySelector('video') || (entry.target.tagName === 'VIDEO' ? entry.target : null);
+              if (v && v.paused) {
+                v.play().catch(() => {});
+              }
+            }
+          });
+        }, { rootMargin: '300px 0px' });
+        document.querySelectorAll('.corn-video-wrap-new, .numbers-video').forEach(el => vidObserver.observe(el));
+      }
+    })();
+  </script>
+
+
+  <!-- ==========================================================================
+       Navigation Bar
+       ========================================================================== -->
+  <header role="banner" class="navbar" id="navbar">
+    <div class="nav-wrap">
+      
+      <!-- Menu Button (Desktop: Left, Mobile: Right) -->
+      <div class="menu-btn-wrap" id="menu-btn" role="button" tabindex="0" aria-label="Open navigation menu">
+        <div class="icon-menu light" id="menu-lottie-light"></div>
+        <div class="icon-menu green" id="menu-lottie-green"></div>
+        <span class="text-14-caps menu-text">Menu</span>
+      </div>
+
+      <!-- Solum Minerals Brand Logo (Desktop: Center, Mobile: Left) -->
+      <a href="/" aria-current="page" class="logo-header-wrap" aria-label="SOLUM Minerals Home">
+        <div class="logo-header web">
+          <svg width="150" height="34" viewBox="0 0 150 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(18, 17) scale(0.38)" fill="currentColor">
+              <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/>
+              <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z" opacity="0.88"/>
+              <circle cx="0" cy="-14" r="4.5"/>
+            </g>
+            <text x="38" y="16" font-family="'Aeonik', -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="0.12em" fill="currentColor">SOLUM</text>
+            <text x="38" y="29" font-family="'Aeonik', -apple-system, sans-serif" font-size="9" font-weight="400" letter-spacing="0.24em" fill="currentColor" opacity="0.85">MINERALS</text>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Desktop Spacer (Balances grid on desktop) -->
+      <div class="nav-spacer" aria-hidden="true"></div>
+
+    </div>
+
+    <!-- ========================================================================
+         Side Navigation Drawer (Source Exact Webflow Replica)
+         ======================================================================== -->
+    <div class="menu-side-bar" id="menu-side-bar" aria-hidden="true">
+      <div class="menu-side-bar-inner">
+        
+        <!-- Header: Authentic Brand Logo & Close Button -->
+        <div class="close-btn-wrap" id="close-menu-btn" role="button" tabindex="0" aria-label="Close menu">
+          <div class="logo-inside-wrap">
+            <svg width="150" height="34" viewBox="0 0 150 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(18, 17) scale(0.38)" fill="currentColor">
+                <path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/>
+                <path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z" opacity="0.88"/>
+                <circle cx="0" cy="-14" r="4.5"/>
+              </g>
+              <text x="38" y="16" font-family="'Aeonik', -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="0.12em" fill="currentColor">SOLUM</text>
+              <text x="38" y="29" font-family="'Aeonik', -apple-system, sans-serif" font-size="9" font-weight="400" letter-spacing="0.24em" fill="currentColor" opacity="0.85">MINERALS</text>
+            </svg>
+          </div>
+          <div class="text-14-caps close">close</div>
+        </div>
+
+        <div class="light-divider"></div>
+
+        <!-- Menu Navigation Items -->
+        <div class="menu-items">
+          <div class="menu-items-wrap">
+            
+            <!-- Products -->
+            <div class="link-item" data-menu="products">
+              <div class="menu-link-heading">
+                <img src="assets/arrow_icon.svg" alt="" class="icon-36" aria-hidden="true" />
+                <div class="menu-link-title">
+                  <div class="heading-77">Products</div>
+                </div>
+              </div>
+              <div class="link-item_links">
+                <div class="gap-75"></div>
+                <a href="coming-soon.html?page=croptab" class="nav-link">CropTab™ NPK</a>
+                <a href="coming-soon.html?page=nutripeak" class="nav-link">Nutripeak™ Micros</a>
+                <a href="coming-soon.html?page=elevate-feed" class="nav-link">ElevateFeed™</a>
+                <div class="gap-3em"></div>
+              </div>
+            </div>
+
+            <!-- About -->
+            <div class="link-item" data-menu="about">
+              <div class="menu-link-heading">
+                <img src="assets/arrow_icon.svg" alt="" class="icon-36" aria-hidden="true" />
+                <div class="menu-link-title">
+                  <div class="heading-77">About</div>
+                </div>
+              </div>
+              <div class="link-item_links">
+                <div class="gap-75"></div>
+                <a href="#approach" class="nav-link">Approach</a>
+                <a href="sustainability.html" class="nav-link">Sustainability</a>
+                <div class="gap-3em"></div>
+              </div>
+            </div>
+
+            <!-- Science -->
+            <div class="link-item" data-menu="science">
+              <div class="menu-link-heading">
+                <img src="assets/arrow_icon.svg" alt="" class="icon-36" aria-hidden="true" />
+                <div class="menu-link-title">
+                  <div class="heading-77">Science</div>
+                </div>
+              </div>
+              <div class="link-item_links">
+                <div class="gap-75"></div>
+                <a href="coming-soon.html?page=science-croptab" class="nav-link">CropTab™ NPK</a>
+                <a href="coming-soon.html?page=science-nutripeak" class="nav-link">Nutripeak™ Micros</a>
+                <a href="coming-soon.html?page=science-elevatefeed" class="nav-link">ElevateFeed™</a>
+                <a href="coming-soon.html?page=science-foodsafety" class="nav-link">Food Safety</a>
+                <div class="gap-3em"></div>
+              </div>
+            </div>
+
+            <!-- Blog -->
+            <div class="link-item" data-menu="blog">
+              <div class="menu-link-heading">
+                <img src="assets/arrow_icon.svg" alt="" class="icon-36" aria-hidden="true" />
+                <a href="coming-soon.html?page=blog" class="menu-link-title">
+                  <div class="heading-77">Blog</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="link-item" data-menu="contact">
+              <div class="menu-link-heading">
+                <img src="assets/arrow_icon.svg" alt="" class="icon-36" aria-hidden="true" />
+                <a href="#contact" class="menu-link-title">
+                  <div class="heading-77">Contact</div>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Links -->
+          <div class="menu-bottom-links-group">
+            <div class="menu-bottom-links-1">
+              <div class="text-14-caps light-green">farm the leap</div>
+              <a href="mailto:hello@solumminerals.com" class="text-14-caps light-green link">hello@solumminerals.com</a>
+            </div>
+            <div class="menu-bottom-links-2">
+              <a href="https://www.linkedin.com/company/solum-minerals/" target="_blank" rel="noopener noreferrer" class="text-14-caps light-green link">linkedin</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      
+      <!-- Backdrop Dimmer -->
+      <div class="menu-side-bg" id="menu-side-bg"></div>
+    </div>
+
+  </header>
+
+  <!-- ==========================================================================
+       Main Hero Section with 83em Scroll Track & Scroll River Kinematics
+       ========================================================================== -->
+  <main class="main" id="main-content">
+    <section class="hero" id="hero" data-w-id="hero-track">
+      <div class="hero-content-wrap">
+        
+        <!-- Pinned / Sticky 100vh Viewport Grid -->
+        <div class="hero-wrap" id="hero-wrap">
+          
+          <!-- Column 1: Left Main Headline -->
+          <div class="hero-heading-1">
+            <h1 id="h1-1" text-split-delay="0.2" class="text-100-regular">Fertilizer, Reinvented.</h1>
+          </div>
+
+          <!-- Column 2: Centerpiece 3D Procedural Bio-Mineral Tablet (Scroll River Target) -->
+          <div class="capsule-item">
+            <div id="tablet-3d-container" class="tablet-3d-wrap tablet-img" title="Drag to rotate, scroll down to flow along river">
+              <!-- Three.js Canvas or Canvas 2D fallback will mount here -->
+            </div>
+          </div>
+
+          <!-- Column 3: Right Subheading, Copy & Interactive CTA -->
+          <div class="hero-heading-2" id="hero-heading-2">
+            <h2 id="h1-2" text-split-delay="0.5" class="text-60-regular">For Your Crops. <br/>For the Planet.</h2>
+            
+            <div class="hero-description" id="hero-description">
+              <div subtitle="" class="text-16-regular-caps">
+                Carbon-capsule technology that delivers nutrients with LESS waste and LESS emissions.
+              </div>
+              
+              <a hero-btn="" href="#products" class="btn-white btn-hero" id="hero-cta" aria-label="Explore Products">
+                <div class="btn-content">
+                  <img src="assets/beige_dot.svg" alt="" class="dot-icon left" aria-hidden="true" />
+                  <div class="text-14-caps">Explore Products</div>
+                  <img src="assets/beige_dot.svg" alt="" class="dot-icon right" aria-hidden="true" />
+                </div>
+                <div class="btn-background"></div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Background Atmospheric Photography -->
+          <div class="hero-img-wrap" aria-hidden="true">
+            <img src="assets/hero_mob.webp" alt="" class="hero-img-mob" />
+            <img src="assets/hero_bg.webp" alt="" class="hero-img" />
+          </div>
+
+          <!-- Ambient Gradient Vignette -->
+          <div class="overlay-logos-bg" aria-hidden="true"></div>
+        </div>
+
+        <!-- Indian Ag-Chem & Fertilizer Certification & Partner Logos Marquee Strip -->
+        <div class="logos-wrap" aria-label="Indian Agricultural & Fertilizer Ecosystem Partners">
+          <div class="logos-marquee">
+            <div class="logos-items">
+              <img src="assets/logo_iffco.svg" alt="IFFCO - Indian Farmers Fertiliser Cooperative" class="logo-svg" />
+              <img src="assets/logo_icar.svg" alt="ICAR - Indian Council of Agricultural Research" class="logo-svg" />
+              <img src="assets/logo_fai.svg" alt="FAI - Fertiliser Association of India" class="logo-svg" />
+              <img src="assets/logo_npop.svg" alt="India Organic NPOP Certified" class="logo-svg" />
+              <img src="assets/logo_cibrc.svg" alt="CIB & RC Central Insecticides Board" class="logo-svg" />
+              <img src="assets/logo_upl.svg" alt="UPL OpenAg Solutions" class="logo-svg" />
+              <img src="assets/logo_coromandel.svg" alt="Coromandel International Crop Care" class="logo-svg" />
+              <img src="assets/logo_pi_industries.svg" alt="PI Industries Agri-Sciences" class="logo-svg" />
+            </div>
+            <div class="logos-items" aria-hidden="true">
+              <img src="assets/logo_iffco.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_icar.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_fai.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_npop.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_cibrc.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_upl.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_coromandel.svg" alt="" class="logo-svg" />
+              <img src="assets/logo_pi_industries.svg" alt="" class="logo-svg" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Second Section: Exact Functional Webflow UI Replica (Mirrored Reciprocal)
+         ======================================================================== -->
+    <section class="second-section" id="s-second">
+      <div class="w-layout-blockcontainer container w-container">
+        <div class="second-section-wrap mirrored">
+          
+          <!-- Mobile-only Text Card (Exact Parent Webflow Spec) -->
+          <div class="most-fertilizers-mobile">
+            <div class="up-to-70-title">
+              <h2 class="h2-style green" text-split="">Most fertilizers never make it to your plants</h2>
+              <div class="text-16-regular-caps green">
+                Most of what you apply never reaches your crops. It evaporates, washes away, or gets locked in the soil — leaving you with lower yields, more spraying, and higher costs.
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Column (Mirrored Reciprocal of Parent Right): 70% Stat & Animated Plant -->
+          <div class="up-to-70-wrap">
+            <div class="up-to-70-title">
+              <h2 class="h2-style green" text-split="">Up to 70% of nitrogen is lost before crops can use it.</h2>
+              <div class="text-16-regular green">Source: FAO, 2023</div>
+            </div>
+            <div class="corn-animated-wrap" id="crop-animated-wrap">
+              <img src="assets/corn_broad_base.png?v=20261002_09" alt="Crop before fertilization" class="crop-base-layer" />
+              <img src="assets/corn_broad_ai.png?v=20261002_09" alt="Crop with nutrient absorption" id="crop-absorbed-img" class="crop-absorbed-img" />
+            </div>
+          </div>
+
+          <!-- Right Column (Mirrored Reciprocal of Parent Left): Stock Video Card with Text Overlay -->
+          <div class="corn-video-wrap-new" data-w-id="7e8b480f-fad0-4834-a1f1-c0b6f92922da">
+            <video autoplay loop muted playsinline webkit-playsinline class="farmer-video" preload="auto" poster="assets/corn_clean_poster.webp">
+              <source src="assets/corn_clean.mp4" type="video/mp4" />
+            </video>
+            <div class="video-overlay-gradient"></div>
+            <div class="corn-text-wrap">
+              <h2 class="h2-style" text-split="">Most fertilizers never make it to your plants</h2>
+              <div class="description-wrap">
+                <div class="text-16-regular-caps">
+                  Most of what you apply never reaches your crops. It&nbsp;evaporates, washes away, or gets locked in the soil — leaving you with lower yields, more spraying, and higher costs.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================
+         Section 3: Capsule & SolumTab 3D Canvas Scroll Sequence (Exact Webflow Spec)
+         ======================================================================== -->
+    <section class="capsule" id="s-capsule">
+      <div class="w-layout-blockcontainer container w-container">
+        <div class="capsule-wrap">
+          
+          <!-- Sticky 3D Canvas / Frame-Scrub Viewport -->
+          <div class="capsule-sticky-animation">
+            <div class="canvas w-embed">
+              <canvas id="scroll-canvas"></canvas>
+            </div>
+            <div class="capsule-animation-wrapper">
+              <video muted webkit-playsinline playsinline preload="auto" class="scroll-video">
+                <source type="video/mp4" src="assets/tab.mp4" class="source" />
+              </video>
+            </div>
+            <div class="capsule-bg"></div>
+          </div>
+
+          <!-- Headline & Intro Block -->
+          <div class="capsule-start-text">
+            <div class="capsule-heading">
+              <div class="capsule-first-heading">
+                <h2 class="h2-style beige">How much could you grow — if nothing was wasted?</h2>
+              </div>
+              <div class="capsule-second-heading step-2-mobile new">
+                <div class="capsule-second-heading-wrap">
+                  <h2 class="h2-style">We found a&nbsp;better way</h2>
+                  <div animate="better-way" class="text-16-regular-caps">
+                    Meet SolumTab™. Powered by precision-engineered carbon capsules, it marks the first major innovation in fertilizers in over 35 years.
+                  </div>
+                </div>
+                <a animate="better-way-btn" href="#products" class="btn-white btn-hero">
+                  <div class="btn-content">
+                    <img src="assets/beige_dot.svg" alt="" class="dot-icon left" aria-hidden="true" />
+                    <div class="text-14-caps">learn more</div>
+                    <img src="assets/beige_dot.svg" alt="" class="dot-icon right" aria-hidden="true" />
+                  </div>
+                  <div class="btn-background"></div>
+                </a>
+              </div>
+            </div>
+
+            <div class="capsule-second-block">
+              <div class="capsule-second-heading">
+                <div class="capsule-second-heading-wrap">
+                  <h2 class="h2-style beige">We found a&nbsp;better way</h2>
+                  <div animate="better-way" class="text-16-regular-caps">
+                    Meet SolumTab™. Powered by precision-engineered carbon capsules, it marks the first major innovation in fertilizers in over 35 years.
+                  </div>
+                </div>
+                <a animate="better-way-btn" href="#products" class="btn-white btn-hero">
+                  <div class="btn-content">
+                    <img src="assets/beige_dot.svg" alt="" class="dot-icon left" aria-hidden="true" />
+                    <div class="text-14-caps">learn more</div>
+                    <img src="assets/beige_dot.svg" alt="" class="dot-icon right" aria-hidden="true" />
+                  </div>
+                  <div class="btn-background"></div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Bento Feature Cards -->
+          <div class="capsule-cards-wrap">
+            <div class="capsule-cards-new">
+              <div id="card-1" class="capsule-card-new">
+                <div class="capsule-card-inner">
+                  <img loading="lazy" src="assets/detail_small.svg" alt="" class="detail" />
+                  <div class="capsule-card-description">
+                    <h3 card-inner-text="" class="card-title width-50-mobile">Smaller than a&nbsp;plant cell</h3>
+                    <div card-inner-text="" class="text-14-caps green">Engineered to pass through the surface and deliver nutrients from within.</div>
+                  </div>
+                </div>
+              </div>
+              <div id="card-2" class="capsule-card-new">
+                <div class="capsule-card-inner">
+                  <img loading="lazy" src="assets/detail_small.svg" alt="" class="detail" />
+                  <div class="capsule-card-description-2">
+                    <h3 card-inner-text="" class="card-title width-50-mobile">Effortlessly integrative</h3>
+                    <div card-inner-text="" class="text-14-caps green">No new tools. No learning curve. Just a&nbsp;smarter way to get the same job done — with less waste and zero emissions.</div>
+                  </div>
+                </div>
+              </div>
+              <div id="card-3" class="capsule-card-new">
+                <div class="capsule-card-inner">
+                  <img loading="lazy" src="assets/detail_small.svg" alt="" class="detail" />
+                  <div class="capsule-card-description-3">
+                    <h3 card-inner-text="" class="card-title width-50-mobile">Zero manufacturing emissions</h3>
+                    <div card-inner-text="" class="text-14-caps green">We completely bypass the Haber-Bosch process — no CO₂, no NOₓ, zero compromise.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meet the Tablet Track: Top Watermark + Bottom Horizontal Strip -->
+          <div class="meet-steps-track" id="meet-steps-track">
+            <!-- Meet the Tablet Large Watermark / Banner (PINNED AT TOP) -->
+            <div class="meet-the-tablet-new">
+              <img src="assets/meet_the_tablet.svg" loading="lazy" alt="Meet the Tablet" class="meet-croptab-headline-img" />
+            </div>
+
+            <!-- Second Strip: 4 Glassmorphic Delivery Step Cards (PINNED AT BOTTOM & SCRUBS LEFT-TO-RIGHT) -->
+            <div class="meet-tablet-steps-new-wrap">
+              <div class="meet-tablet-steps-new" id="steps-rail">
+                <div id="meet-tablet-step-1" class="meet-tablet-step" data-step="1">
+                  <h3 class="text-30-regular">Just drop it</h3>
+                  <div id="card-text-1" class="text-16-regular-caps">No new equipment needed. Just drop it into water — it dissolves evenly on its own.</div>
+                </div>
+                <div id="meet-tablet-step-2" class="meet-tablet-step" data-step="2">
+                  <h3 class="text-30-regular">Zero emissions</h3>
+                  <div id="card-text-2" class="text-16-regular-caps">We skip energy-intensive processes entirely, cutting CO₂ at the source. Cleaner to make, better for the planet.</div>
+                </div>
+                <div id="meet-tablet-step-3" class="meet-tablet-step" data-step="3">
+                  <h3 class="text-30-regular">Reinventing delivery</h3>
+                  <div id="card-text-3" class="text-16-regular-caps">1,000 tablets (2,500 acres) — just 29 lb / 13 kg. Fits in a courier box. Ships with FedEx, DHL, even Amazon. Thousands of acres, delivered overnight.</div>
+                </div>
+                <div id="meet-tablet-step-4" class="meet-tablet-step" data-step="4">
+                  <h3 class="text-30-regular">0 run-off</h3>
+                  <div id="card-text-4" class="text-16-regular-caps _0-run-off">0 events recorded in 12 months of monitoring. Waste eliminated.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Section 4: Field-Tested. Farmer-Approved. (Numbers & Video Split Section)
+         ======================================================================== -->
+    <section class="numbers" id="s-numbers" data-w-id="96b3b2c6-9eaf-28ca-db7e-bb1bbf0477ce">
+      <div class="w-layout-blockcontainer container w-container">
+        <div class="numbers-wrap">
+          <div class="numbers-video">
+            <video autoplay loop muted playsinline webkit-playsinline class="farmer-video" preload="auto" poster="assets/numbers_farm_clean_poster.webp">
+              <source src="assets/numbers_farm_clean.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="numbers-content">
+            <h2 class="h2-style green" text-split-delay="0.2">
+              Field-Tested.<br />Farmer-Approved.
+            </h2>
+            <div class="numbers-list">
+              <div class="number-item first">
+                <div class="text-80-regular" numberstext="">4</div>
+                <div class="text-16-regular-caps green" numberstext="">continents tested</div>
+                <div class="green-line"></div>
+              </div>
+              <div class="number-item action">
+                <div class="text-80-regular" numberstext="">100x</div>
+                <div class="text-16-regular-caps green" numberstext="">lower transport&nbsp;cost</div>
+                <div class="green-line"></div>
+              </div>
+              <div class="number-item">
+                <div class="text-80-regular" numberstext="">0.5 ton</div>
+                <div class="text-16-regular-caps green" numberstext="">CO₂ saved per acre – at no extra cost</div>
+                <div class="green-line"></div>
+              </div>
+              <div class="number-item">
+                <div class="text-80-regular" numberstext="">≥5×</div>
+                <div class="text-16-regular-caps green" numberstext="">return* on every dollar invested</div>
+                <div class="green-line"></div>
+              </div>
+              <div class="small-info">
+                <div class="text-14-caps green small-description">
+                  *Equal to or better than the ROI published for leading NPK programs; based on side-by-side trial economics and lower freight + zero-emission practices.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Section 5: Cleaner for the Planet — Without the Carbon Cost (#s-carbon)
+         ======================================================================== -->
+    <section class="carbon-cost" id="s-carbon">
+      <div class="w-layout-blockcontainer container w-container">
+        <div class="carbon-cost-wrap">
+          <div class="carbon-content">
+            <h2 class="h2-style green" text-split="">
+              Cleaner for the Planet — Without the&nbsp;Carbon Cost
+            </h2>
+            <div class="carbon-description">
+              <div class="text-18-caps">
+                Most ag companies pay to offset their emissions.<br /><br />
+                With SOLUM Minerals, you don’t have to. Our fertilizers are made clean from the start — so you can lower your footprint without buying credits or paying compliance fees.
+              </div>
+              <a href="#apply-form" class="btn-green w-inline-block" id="carbon-learn-more-btn" apply="open">
+                <div class="btn-content">
+                  <img src="assets/green_dot.svg" loading="lazy" alt="" class="dot-icon left" aria-hidden="true" />
+                  <div class="text-16-regular-caps green">learn more</div>
+                  <img src="assets/green_dot.svg" loading="lazy" alt="" class="dot-icon right" aria-hidden="true" />
+                </div>
+                <div class="btn-background green"></div>
+              </a>
+            </div>
+          </div>
+          <div class="w-layout-vflex potato-wrap">
+            <img src="assets/carbon.webp" loading="eager" sizes="100vw" alt="Sustainable Carbon Agriculture" class="potato-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         Section 6: For Better Plants. For Healthier Animals. (#products)
+         ======================================================================== -->
+    <section class="products" id="products">
+      <div class="w-layout-blockcontainer container w-container">
+        <div class="products-wrap">
+          <div class="products-heading-wrap">
+            <div class="products-heading">
+              <h2 class="h2-style green" text-split="">
+                For Better Plants.<br />
+                For Healthier Animals.
+              </h2>
+            </div>
+          </div>
+          <div class="products-items">
+            <!-- Product 1: CropTab -->
+            <a href="#apply-form" class="product-item product-1 w-inline-block" apply="open">
+              <img src="assets/croptab_npk.png" loading="eager" alt="CropTab™ NPK" class="product-image" />
+              <div class="product-description">
+                <div class="_w-336">
+                  <h3 class="text-32-regular">CropTab™ NPK</h3>
+                  <div class="text-16-regular-caps">
+                    High-performance macronutrient fertilizers powered by zero-emission carbon capsule technology.
+                  </div>
+                </div>
+              </div>
+              <div class="product-link" aria-label="Explore CropTab NPK">
+                <div class="arrow w-embed">
+                  <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.7627 11.5605H10.3623V3.25098L1.55762 12.0557L0.567383 11.0654L9.37207 2.26074H1.0625V0.860352H11.7627V11.5605Z" fill="currentColor"></path>
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Product 2: NutriPeak -->
+            <a href="#apply-form" class="product-item product-2 w-inline-block" apply="open">
+              <img src="assets/nutripeak_npk.png" loading="eager" alt="NutriPeak™ Micronutrient Fertilizers" class="product-image" />
+              <div class="product-description">
+                <div class="_w-400">
+                  <h3 class="text-32-regular">NutriPeak™<br />Micronutrient Fertilizers</h3>
+                  <div class="text-16-regular-caps">
+                    Liquid supplements work alongside your main fertilizer to address specific nutrient needs — for stronger growth, even in tough soil.
+                  </div>
+                </div>
+              </div>
+              <div class="product-link" aria-label="Explore NutriPeak Micronutrient Fertilizers">
+                <div class="arrow w-embed">
+                  <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.7627 11.5605H10.3623V3.25098L1.55762 12.0557L0.567383 11.0654L9.37207 2.26074H1.0625V0.860352H11.7627V11.5605Z" fill="currentColor"></path>
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Product 3: ElevateFeed -->
+            <a href="#apply-form" class="product-item product-3 w-inline-block" apply="open">
+              <img src="assets/elevatefeed.png" loading="eager" alt="ElevateFeed™ Feed Additives" class="product-image" />
+              <div class="product-description">
+                <div class="_w-380">
+                  <h3 class="text-32-regular">ElevateFeed™<br />Feed Additives</h3>
+                  <div class="text-16-regular-caps">
+                    Smart nutrition for livestock. Boosts animal health and farm productivity — clean, effective, and easy to use.
+                  </div>
+                </div>
+              </div>
+              <div class="product-link" aria-label="Explore ElevateFeed Feed Additives">
+                <div class="arrow w-embed">
+                  <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.7627 11.5605H10.3623V3.25098L1.55762 12.0557L0.567383 11.0654L9.37207 2.26074H1.0625V0.860352H11.7627V11.5605Z" fill="currentColor"></path>
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+<section class="field-trials" id="s-trials"><div class="w-layout-blockcontainer container w-container"><div class="field-trials-wrap"><div class="field-trials-content"><div class="field-trials-content_heading"><div class="field-trials-content_title"><h2 class="h2-style green" text-split="">Field Trials in Progress</h2></div><div class="text-16-regular-caps green" data-wf-target='[[["68b5b8552c5c0a63b1d91bb1","352080a8-9d82-4571-c666-1df7a7446fec"],[]]]'>We're currently testing in the US, Ireland, UK, Bolivia, DRC, Serbia, Spain, Vietnam, Israel, Singapore, Uzbekistan and more.</div></div><div class="field-trials-map"><div class="map-wrapper"><img alt="" class="map-item" loading="eager" src="assets/maps.svg"/><div class="location-hover usa"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">USA</div><div class="text-14-caps">basil &amp; corn</div></div></div></div><div class="location-hover bolivia"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">Bolivia</div><div class="text-14-caps">Wheat, Sunflower, Sorghum</div></div></div></div><div class="location-hover uk"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">UK</div><div class="text-14-caps">Wheat</div></div></div></div><div class="location-hover ireland-new"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">Ireland</div><div class="text-14-caps">Wheat, Ryegrass</div></div></div></div><div class="location-hover spain"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">Spain</div><div class="text-14-caps">Barley</div></div></div></div><div class="location-hover serbia"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">Serbia</div><div class="text-14-caps">tomatoes</div></div></div></div><div class="location-hover south-africa"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">South Africa</div><div class="text-14-caps">corn, soybeans</div></div></div></div><div class="location-hover pakistan"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading small">Uzbekistan</div><div class="text-14-caps">Cotton</div></div></div></div><div class="location-hover vietnam"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">Vietnam</div><div class="text-14-caps">Rice</div></div></div></div><div class="location-hover israel"><img alt="" class="location-img" loading="eager" src="assets/marker.svg"/><div class="location-info"><div class="location-info-inside"><div class="country-heading">Israel</div><div class="text-14-caps">Microalgae</div></div></div></div><div class="plus-wrap"><img alt="" class="plus-icon" loading="eager" src="assets/8plus.svg"/></div><div class="style-maps w-embed w-script"><script defer="">document.addEventListener("DOMContentLoaded",()=>{let e=document.querySelectorAll(".location-hover"),t=document.querySelector(".location-hover.usa");t&&t.classList.add("active"),e.forEach(t=>{t.addEventListener("mouseenter",()=>{e.forEach(e=>e.classList.remove("active")),t.classList.add("active")}),t.addEventListener("mouseleave",()=>{t.classList.remove("active")})})});</script>
+</div></div></div></div><div class="field-trials-cta" data-w-id="9903e210-d82a-41ac-ea03-a62e28cb4a56"><img alt="" class="capsusta-img" loading="eager" src="assets/capusta.webp"/><div class="fiels-trial-box-info first" data-w-id="ac7801f1-7ed1-25ee-c7b3-7205520c690c"><div class="fiels-trial-box-info--inside" data-w-id="ac7801f1-7ed1-25ee-c7b3-7205520c690d"><div class="next-update"><h3 class="text-27-regular-mobile">Next update</h3><h3 class="text-27-regular">Next update</h3></div><div class="text-14-caps sub-heading-white">october 2025 — full-season biomass and ROI data.</div></div></div><div class="fiels-trial-box-info second" data-w-id="6b2ee82d-b3a5-6581-754e-cfad6c04cf04"><div class="fiels-trial-box-info--inside" data-w-id="536d79fe-8cdd-2071-d176-40bf719ede49"><div class="div-block-4"><h3 class="text-27-regular-mobile">Why we share this</h3><h3 class="text-27-regular h-100">Why we share this</h3></div><div class="text-14-caps sub-heading-white">Real data beats marketing claims. Follow the results as they come in.</div></div></div><div class="field-trials-cta_text"><div class="field-trials-cta_heading"><h2 class="h2-style" text-split="">Be first to trial NutriPeak™. Early-access slots open for 2026 season.</h2></div><a apply="open" class="btn-filled-white w-inline-block" data-lenis-stop="" data-w-id="28328aa2-3609-dac6-ed52-c96a97d8b1bb" href="#"><div class="btn-content"><img alt="" class="dot-icon left" loading="eager" src="assets/green_dot.svg" style="-webkit-transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"/><div class="text-16-regular-caps green">Apply now</div><img alt="" class="dot-icon right" loading="eager" src="assets/green_dot.svg" style="-webkit-transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)"/></div><div class="btn-background white-filled" open=""></div></a></div></div></div></div></section>
+<section class="community-hero"><div class="w-layout-blockcontainer container w-container"><div class="community-wrap"><h2 class="h2-style" text-split="">Latest from<br/>the community</h2><div class="blog-post-item"><div class="splide splide--posts"><div class="splide__arrows"><div class="w-embed"><button class="splide__arrow splide__arrow--prev"></button></div><div class="code-embed w-embed"><button class="splide__arrow splide__arrow--next"></button></div></div><div class="splide__track w-dyn-list"><div class="splide__list w-dyn-items" role="list"><div class="splide__slide w-dyn-item" data-w-id="96b70fad-6a52-0729-9fca-d9f93350bf6a" role="listitem"><a class="splide__item w-inline-block" href="/blog-posts/hidden-energy"><div class="splide__content" data-w-id="0ca7872e-1825-c5a0-8952-fb1aa40d0948"><div class="splide__description"><div class="text-20-medium caps">Hidden Energy Inside Your Crops</div><div class="text-16-regular-caps green">A look at the unseen lipids inside grass — the hidden energy that boosts milk quality, increases efficiency, and cuts methane.</div></div></div><img alt="Farmer examining ryegrass with high lipid content for improved livestock nutrition and milk quality" class="splide__img" data-w-id="0d891649-1774-f429-19de-6509f604b017" loading="eager" src="assets/community_man.webp"/></a></div><div class="splide__slide w-dyn-item" data-w-id="96b70fad-6a52-0729-9fca-d9f93350bf6a" role="listitem"><a class="splide__item w-inline-block" href="/blog-posts/most-fertilizers-miss-the-crop"><div class="splide__content" data-w-id="0ca7872e-1825-c5a0-8952-fb1aa40d0948"><div class="splide__description"><div class="text-20-medium caps">Most Fertilizers Miss the Crop. CropTab Doesn’t</div><div class="text-16-regular-caps green">Why conventional fertilizers get lost before crops use them — and how one carbon-encapsulated tablet delivers nutrients without waste</div></div></div><img alt="CropTab™ high-efficiency NPK fertilizer tablet replacing bulk fertilizer inputs" class="splide__img" data-w-id="0d891649-1774-f429-19de-6509f604b017" loading="eager" src="assets/community_rect.webp"/></a></div><div class="splide__slide w-dyn-item" data-w-id="96b70fad-6a52-0729-9fca-d9f93350bf6a" role="listitem"><a class="splide__item w-inline-block" href="/blog-posts/mars"><div class="splide__content" data-w-id="0ca7872e-1825-c5a0-8952-fb1aa40d0948"><div class="splide__description"><div class="text-20-medium caps">Built for Mars</div><div class="text-16-regular-caps green">A Mars-inspired view on farming where every gram matters — precision, zero waste, and fertilizer that behaves like software.</div></div></div><img alt="" class="splide__img" data-w-id="0d891649-1774-f429-19de-6509f604b017" loading="eager" src="assets/community_frame.webp"/></a></div></div></div></div></div></div></div></section>
+<div class="footer-hero">
+<section animate="h2" class="cta-block"><div class="w-layout-blockcontainer container w-container"><div class="cta-block-wrap"><div class="cta-block-text"><div class="cta-block-heading"><div class="h2-cta-heading"><h2 class="h2-style">See the Difference for Yourself</h2></div><div class="cta-block-description"><div class="text-16-regular-caps" inner="animate">See what CropTab™ can do — starting with your own acres. We review each request to reserve early access for farms that can benefit most.</div></div></div><div class="cta-btns"><a apply="open" class="btn-filled-white w-inline-block" data-lenis-stop="" data-w-id="693eba56-1cc8-a9f8-ba5a-60177d80819a" href="#"><div class="btn-content"><img alt="" class="dot-icon left" loading="eager" src="assets/green_dot.svg"/><div class="text-14-caps green">See If You Qualify</div><img alt="" class="dot-icon right" loading="eager" src="assets/green_dot.svg"/></div><div class="btn-background white-filled"></div></a><a class="btn-white w-inline-block" data-w-id="693eba56-1cc8-a9f8-ba5a-60177d8081a1" href="#apply-form" apply="open"><div class="btn-content"><img alt="" class="dot-icon left" loading="eager" src="assets/beige_dot.svg"/><div class="text-14-caps">talk to our team</div><img alt="" class="dot-icon right" loading="eager" src="assets/beige_dot.svg"/></div><div class="btn-background"></div></a></div></div><div class="cta-img-wrap"><img alt="Farmer Partner" class="footer-cta-img-1" loading="eager" src="assets/cta_img_1.webp"/><img alt="Wheat Panicles" class="footer-cta-img-3" loading="eager" src="assets/cta_img_2.webp"/><img alt="Crop Sprout" class="footer-cta-img-6" loading="eager" src="assets/cta_img_3.webp"/><img alt="Seedling" class="footer-cta-img-4" loading="eager" src="assets/cta_img_3.webp"/><img alt="Cabbage Rosette" class="footer-cta-img-5" loading="eager" src="assets/cta_img_4.webp"/><img alt="Field Harvest" class="footer-cta-img-2" loading="eager" src="assets/cta_img_5.webp"/></div></div></div></section>
+<div class="footer-hero-wrap">
+<section class="footer" data-wf--footer--variant="base"><div class="w-layout-blockcontainer container w-container"><div class="footer-wrap"><div class="footer-top"><div class="footer-links"><div class="footer-links-group-wrap"><div class="text-14-caps green opacity-60">products</div><div class="footer-links-group"><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3dfed" href="coming-soon.html?page=croptab"><div class="text-14-caps green">Macronutrient Fertilizers</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3dff1" href="coming-soon.html?page=nutripeak"><div class="text-14-caps green">Micronutrient Fertilizers</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3dff5" href="coming-soon.html?page=elevate-feed"><div class="text-14-caps green">Feed Additives</div><div class="underline green"></div></a></div></div><div class="footer-links-group-wrap"><div class="text-14-caps green opacity-60">science</div><div class="footer-links-group"><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3dffd" href="coming-soon.html?page=science-croptab"><div class="text-14-caps green">CropTab™ NPK</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e001" href="coming-soon.html?page=science-nutripeak"><div class="text-14-caps green">Nutripeak™ Micros</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e009" href="coming-soon.html?page=science-elevatefeed"><div class="text-14-caps green">ElevateFeed™</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e005" href="coming-soon.html?page=science-foodsafety"><div class="text-14-caps green">Food Safety</div><div class="underline green"></div></a></div></div><div class="footer-links-group-wrap"><div class="text-14-caps green opacity-60">about</div><div class="footer-links-group"><a class="footer-link w-inline-block" href="#s-numbers"><div class="text-14-caps green">About us</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e015" href="#s-second"><div class="text-14-caps green">Approach</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e019" href="sustainability.html"><div class="text-14-caps green">Sustainability</div><div class="underline green"></div></a></div></div><div class="footer-links-group"><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e01e" href="coming-soon.html?page=blog"><div class="text-14-caps green">blog</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e022" href="#apply-form" apply="open"><div class="text-14-caps green">contact</div><div class="underline green"></div></a><div class="div-block-3 mobile"><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e027" href="/privacy"><div class="text-14-caps green">Privacy Policy</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e02b" href="/terms-of-use"><div class="text-14-caps green">terms of use</div><div class="underline green"></div></a></div></div></div><div class="footer-right"><div class="gap-20"><div class="text-14-caps green align-right">if you have any questions <br/>feel free to contact us:</div><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e035" href="mailto:HELLO@SOLUMMINERALS.COM"><div class="text-20-medium"><div class="link-2" href="#">HELLO@SOLUMMINERALS.COM</div></div><div class="underline green"></div></a></div><div class="socials-group"><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e03b" href="https://www.linkedin.com/company/solum-minerals/" target="_blank"><div class="text-14-caps green">linkedin</div><div class="underline green"></div></a></div></div></div><div class="footer-bottom"><div class="text-14-caps green">© 2026. SOLUM MINERALS INC.</div><div class="farm-icon-green-wrap" id="w-node-b3a0c33e-3bc4-0595-82ef-052d44f3dfe4"><div class="farm-icon-green w-embed" style="display:flex;align-items:center;justify-content:center;"><svg fill="none" height="100%" viewbox="0 0 120 74" width="100%" xmlns="http://www.w3.org/2000/svg"><g transform="translate(60, 37) scale(0.72)" fill="currentColor"><path d="M-2,34 C-18,26 -28,8 -24,-12 C-20,-28 -2,-38 -2,-38 C-2,-38 -8,-20 -6,-4 C-4,10 6,24 -2,34 Z"/><path d="M2,34 C18,26 28,8 24,-12 C20,-28 2,-38 2,-38 C2,-38 8,-20 6,-4 C4,10 -6,24 2,34 Z" opacity="0.85"/><circle cx="0" cy="-14" r="5"/></g></svg></div></div><div class="footer-bottom-links"><div class="div-block-3"><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e04a" href="/privacy"><div class="text-14-caps green">Privacy Policy</div><div class="underline green"></div></a><a class="footer-link w-inline-block" data-w-id="b3a0c33e-3bc4-0595-82ef-052d44f3e04e" href="/terms-of-use"><div class="text-14-caps green">terms of use</div><div class="underline green"></div></a></div><a href="https://gurdharam.com/" target="_blank" rel="noopener noreferrer" class="footer-link w-inline-block"><div class="text-14-caps green">made by gurdharam</div><div class="underline green"></div></a></div></div></div></section>
+</div>
+</div>
+
+</main>
+
+  <!-- ========================================================================
+       Contact Us / Early-Access Slide-Over Drawer (.apply-form)
+       ======================================================================== -->
+  <div class="apply-form" id="apply-form" aria-hidden="true">
+    <div class="apply-form-bg" id="close-apply-bg"></div>
+    <div class="apply-form-inner">
+      <div class="apply-form-heading">
+        <div class="text-14-caps" style="color: var(--beige); opacity: 0.85; letter-spacing: 0.12em;">Early-Access &amp; Contact</div>
+        <h2 class="text-44-regular beige">Join the SOLUM Minerals Program</h2>
+        <div class="text-16-regular-caps" style="color: var(--beige); opacity: 0.85;">
+          Connect directly with our ag-biotech specialists for high-efficiency bio-mineral trials.
+        </div>
+      </div>
+      
+      <div class="close-btn-form" id="close-apply-btn" role="button" tabindex="0" aria-label="Close contact drawer">
+        <img src="assets/cross.svg" alt="Close" class="cross-form" />
+      </div>
+
+      <div class="apply-form-item">
+        <form class="apply-scrollable-form-area" id="contact-form" onsubmit="event.preventDefault(); alert('Thank you! A SOLUM agronomist will reach out within 24 hours.'); document.getElementById('apply-form').classList.remove('open');">
+          <div class="form-inputs">
+            
+            <div class="form-input-item">
+              <div class="field-name-wrap">
+                <label class="field-name" for="apply-name">Full Name *</label>
+              </div>
+              <input class="text-field-form" id="apply-name" name="name" placeholder="First and last name" required type="text" />
+            </div>
+
+            <div class="form-input-item">
+              <div class="field-name-wrap">
+                <label class="field-name" for="apply-farm">Farm / Company Name *</label>
+              </div>
+              <input class="text-field-form" id="apply-farm" name="farm" placeholder="Greenfield AgriTech" required type="text" />
+            </div>
+
+            <div class="form-input-item">
+              <div class="field-name-wrap">
+                <label class="field-name" for="apply-email">Work Email *</label>
+              </div>
+              <input class="text-field-form" id="apply-email" name="email" placeholder="john@greenfield.com" required type="email" />
+            </div>
+
+            <div class="form-input-item">
+              <div class="field-name-wrap">
+                <label class="field-name" for="apply-phone">Phone Number</label>
+              </div>
+              <input class="text-field-form" id="apply-phone" name="phone" placeholder="+1 (555) 234-5678" type="tel" />
+            </div>
+
+            <div class="form-input-item">
+              <div class="field-name-wrap">
+                <label class="field-name" for="apply-size">Acreage / Primary Crops</label>
+              </div>
+              <input class="text-field-form" id="apply-size" name="acreage" placeholder="e.g. 3,000 acres Corn, Soybeans, Wheat" type="text" />
+            </div>
+
+            <div class="form-input-item">
+              <div class="field-name-wrap">
+                <label class="field-name" for="apply-msg">Inquiry or Trial Interest</label>
+              </div>
+              <textarea class="text-field-form" id="apply-msg" name="message" rows="3" placeholder="Tell us about your soil goals or trial interest..."></textarea>
+            </div>
+
+            <div style="padding-top: 1.2em;">
+              <button type="submit" class="btn-white btn-hero" style="width: 100%; border: none; cursor: pointer;">
+                <div class="btn-content" style="justify-content: center;">
+                  <img src="assets/beige_dot.svg" alt="" class="dot-icon left" aria-hidden="true" />
+                  <div class="text-14-caps">Submit Application</div>
+                  <img src="assets/beige_dot.svg" alt="" class="dot-icon right" aria-hidden="true" />
+                </div>
+                <div class="btn-background"></div>
+              </button>
+            </div>
+
+          </div>
+        </form>
+        <div class="apply-form-graident-bottom"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Scripts: Lenis Smooth Scroll + Three.js Engine + Tablet Kinematics
+       ========================================================================== -->
+  <script src="assets/lenis.min.js"></script>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/ScrollTrigger.min.js"></script>
+  <script src="assets/SplitText.min.js"></script>
+  <script src="assets/three.min.js"></script>
+  <script src="tablet-3d.js"></script>
+  <script src="assets/splide.min.js"></script>
+  <script src="assets/lottie.min.js"></script>
+
+  <script>
+    // Initialize Lenis Smooth Scroll & Menu Logic
+    (function() {
+      // 1. Lenis Smooth Scroll Setup (matching source lerp: 0.1)
+      if (typeof Lenis !== 'undefined') {
+        try {
+          const lenis = new Lenis({
+            lerp: 0.1,
+            smoothWheel: true,
+            wheelMultiplier: 1.0
+          });
+          window.lenis = lenis;
+          if (window.isPreloaderActive) {
+            lenis.stop();
+          }
+
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+
+          if (typeof ScrollTrigger !== 'undefined') {
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => {
+              lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+          }
+        } catch (e) {
+          console.warn('Lenis init skipped:', e);
+        }
+      }
+
+      // 2. Navigation Drawer & Authentic Lottie Emblem (Touch / Click Only)
+      const menuBtn = document.getElementById('menu-btn');
+      const closeBtn = document.getElementById('close-menu-btn');
+      const sideBar = document.getElementById('menu-side-bar');
+      const backdrop = document.getElementById('menu-side-bg');
+      const linkItems = document.querySelectorAll('.link-item');
+
+      let animLight = null;
+      let animGreen = null;
+      let isMenuOpen = false;
+
+      if (typeof lottie !== 'undefined') {
+        const lightContainer = document.getElementById('menu-lottie-light');
+        if (lightContainer) {
+          animLight = lottie.loadAnimation({
+            container: lightContainer,
+            renderer: 'svg',
+            loop: false,
+            autoplay: false,
+            path: 'assets/detail2.json'
+          });
+        }
+
+        const greenContainer = document.getElementById('menu-lottie-green');
+        if (greenContainer) {
+          animGreen = lottie.loadAnimation({
+            container: greenContainer,
+            renderer: 'svg',
+            loop: false,
+            autoplay: false,
+            path: 'assets/detail2_updated.json'
+          });
+        }
+      }
+
+      function playMenuLottie(forward) {
+        [animLight, animGreen].forEach(a => {
+          if (!a) return;
+          a.setDirection(forward ? 1 : -1);
+          a.setSpeed(1.25);
+          a.play();
+        });
+      }
+
+      function openMenu() {
+        if (isMenuOpen) return;
+        isMenuOpen = true;
+        if (sideBar) {
+          sideBar.classList.add('open');
+          sideBar.setAttribute('aria-hidden', 'false');
+        }
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', 'true');
+        }
+        playMenuLottie(true);
+        if (window.lenis) window.lenis.stop();
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        if (!isMenuOpen) return;
+        isMenuOpen = false;
+        if (sideBar) {
+          sideBar.classList.remove('open');
+          sideBar.setAttribute('aria-hidden', 'true');
+        }
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        playMenuLottie(false);
+        if (window.lenis) window.lenis.start();
+        document.body.style.overflow = '';
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (isMenuOpen) {
+            closeMenu();
+          } else {
+            openMenu();
+          }
+        });
+        // Strictly no hover (mouseenter / mouseleave) listeners to eliminate any tickling/jittering
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeMenu();
+        });
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeMenu();
+        });
+      }
+
+      // Close drawer when any navigation link inside drawer is clicked
+      if (sideBar) {
+        const drawerLinks = sideBar.querySelectorAll('a');
+        drawerLinks.forEach(a => {
+          a.addEventListener('click', () => {
+            closeMenu();
+          });
+        });
+      }
+
+
+      // 3. Contact Us Slide-Over Drawer (.apply-form)
+      const contactLink = document.getElementById('contact-link');
+      const applyForm = document.getElementById('apply-form');
+      const closeApplyBtn = document.getElementById('close-apply-btn');
+      const closeApplyBg = document.getElementById('close-apply-bg');
+
+      function openContact(e) {
+        if (e) e.preventDefault();
+        if (!applyForm) return;
+        applyForm.classList.add('open');
+        applyForm.setAttribute('aria-hidden', 'false');
+        if (window.lenis) window.lenis.stop();
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeContact() {
+        if (!applyForm) return;
+        applyForm.classList.remove('open');
+        applyForm.setAttribute('aria-hidden', 'true');
+        if (window.lenis) window.lenis.start();
+        document.body.style.overflow = '';
+      }
+
+      if (contactLink) contactLink.addEventListener('click', openContact);
+      if (closeApplyBtn) closeApplyBtn.addEventListener('click', closeContact);
+      if (closeApplyBg) closeApplyBg.addEventListener('click', closeContact);
+
+      // Query param support: ?menu=open or ?contact=open
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('menu') === 'open' || urlParams.has('openMenu')) {
+        openMenu();
+      }
+      if (urlParams.get('contact') === 'open' || urlParams.has('openContact')) {
+        openContact();
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (sideBar && sideBar.classList.contains('open')) closeMenu();
+          if (applyForm && applyForm.classList.contains('open')) closeContact();
+        }
+      });
+
+      // Mobile Accordion Toggle (<= 991px matching Webflow Script 16)
+      linkItems.forEach((item) => {
+        item.addEventListener('click', (e) => {
+          if (window.innerWidth > 991) return;
+          if (e.target.tagName.toLowerCase() === 'a') return;
+          const isOpen = item.classList.contains('active');
+          linkItems.forEach((other) => {
+            other.classList.remove('active');
+            other.style.opacity = '0.35';
+          });
+          if (!isOpen) {
+            item.classList.add('active');
+            item.style.opacity = '1';
+          } else {
+            linkItems.forEach((other) => other.style.opacity = '1');
+          }
+        });
+      });
+
+      // 4. Navbar Dynamic Color Shift on Beige Section Overlap (Exact Parent Script Replica)
+      const navbar = document.getElementById('navbar');
+      const targetSections = ['#s-second', '#s-numbers', '#s-carbon', '#products', '#s-trials'];
+      const LIGHT_NAV = '#F4EDE6';
+      const DARK_NAV  = '#404F1D';
+
+      function updateNavbarColor() {
+        if (!navbar) return;
+        const navRect = navbar.getBoundingClientRect();
+        let isBeigeSection = false;
+        targetSections.forEach((sel) => {
+          const sec = document.querySelector(sel);
+          if (sec) {
+            const secRect = sec.getBoundingClientRect();
+            if (secRect.top <= navRect.bottom && secRect.bottom > navRect.top) {
+              isBeigeSection = true;
+            }
+          }
+        });
+
+        const activeColor = isBeigeSection ? DARK_NAV : LIGHT_NAV;
+        if (isBeigeSection) {
+          navbar.classList.add('dark-mode');
+        } else {
+          navbar.classList.remove('dark-mode');
+        }
+
+        navbar.style.color = activeColor;
+        const menuText = navbar.querySelector('.menu-text');
+        if (menuText) menuText.style.color = activeColor;
+        const logoTexts = navbar.querySelectorAll('.logo-header-wrap svg text');
+        logoTexts.forEach(t => t.setAttribute('fill', activeColor));
+        const logoPaths = navbar.querySelectorAll('.logo-header-wrap svg path, .logo-header-wrap svg circle');
+        logoPaths.forEach(p => p.setAttribute('fill', activeColor));
+      }
+
+      window.addEventListener('scroll', updateNavbarColor, { passive: true });
+      window.addEventListener('resize', updateNavbarColor);
+      if (window.lenis) {
+        window.lenis.on('scroll', updateNavbarColor);
+      }
+      updateNavbarColor();
+
+      // 5. Section 2: Dynamic Nitrogen Absorption Animation (Webflow a-8 Exact Replica)
+      const cropWrap = document.getElementById('crop-animated-wrap');
+      const cropAbsorbed = document.getElementById('crop-absorbed-img');
+      let cropTimer = null;
+
+      function triggerCropAnimation() {
+        if (!cropAbsorbed) return;
+        clearTimeout(cropTimer);
+        cropTimer = setTimeout(() => {
+          cropAbsorbed.classList.add('animated');
+          cropAbsorbed.style.height = '54%';
+        }, 80);
+      }
+
+      function resetCropAnimation() {
+        if (!cropAbsorbed) return;
+        clearTimeout(cropTimer);
+        cropTimer = null;
+        cropAbsorbed.classList.remove('animated');
+        cropAbsorbed.style.height = '0%';
+      }
+
+      if (cropWrap && cropAbsorbed && 'IntersectionObserver' in window) {
+        const cropObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              triggerCropAnimation();
+            } else {
+              resetCropAnimation();
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        cropObserver.observe(cropWrap);
+      }
+
+      function checkCropScroll() {
+        if (!cropWrap || !cropAbsorbed) return;
+        const rect = cropWrap.getBoundingClientRect();
+        const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+        if (isInView && !cropAbsorbed.classList.contains('animated') && !cropTimer) {
+          triggerCropAnimation();
+        } else if (!isInView && cropAbsorbed.classList.contains('animated')) {
+          resetCropAnimation();
+        }
+      }
+
+      window.addEventListener('scroll', checkCropScroll, { passive: true });
+      if (window.lenis) {
+        window.lenis.on('scroll', checkCropScroll);
+      }
+      checkCropScroll();
+
+      // 6. Section 3: Capsule & SolumTab 3D Canvas Frame-Scrub Sequence
+      const scrollCanvas = document.getElementById('scroll-canvas');
+      const totalFrames = 314;
+      const frameObj = { frame: 0 };
+      let drawCurrentFrame = () => {};
+      window.frameObj = frameObj;
+
+      if (scrollCanvas) {
+        const ctx = scrollCanvas.getContext('2d');
+        const frames = new Array(totalFrames);
+        let loadedFrames = 0;
+        let isFirstDrawn = false;
+        let lastDrawnIndex = -1;
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          scrollCanvas.width = scrollCanvas.clientWidth * dpr;
+          scrollCanvas.height = scrollCanvas.clientHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawCurrentFrame();
+        }
+
+        function getBestLoadedFrame(idx) {
+          const clamped = Math.max(0, Math.min(totalFrames - 1, idx));
+          if (frames[clamped] && frames[clamped].complete && frames[clamped].naturalWidth > 0) {
+            return frames[clamped];
+          }
+          // Immediate outward search across all loaded frames
+          for (let offset = 1; offset < totalFrames; offset++) {
+            const prev = clamped - offset;
+            if (prev >= 0 && frames[prev] && frames[prev].complete && frames[prev].naturalWidth > 0) {
+              return frames[prev];
+            }
+            const next = clamped + offset;
+            if (next < totalFrames && frames[next] && frames[next].complete && frames[next].naturalWidth > 0) {
+              return frames[next];
+            }
+          }
+          return null;
+        }
+
+        function drawFrame(index) {
+          const img = getBestLoadedFrame(index);
+          if (!img) return;
+
+          const cw = scrollCanvas.clientWidth;
+          const ch = scrollCanvas.clientHeight;
+          const iw = img.naturalWidth;
+          const ih = img.naturalHeight;
+
+          const scale = Math.max(cw / iw, ch / ih);
+          const x = (cw - iw * scale) / 2;
+          const y = (ch - ih * scale) / 2;
+
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.drawImage(img, x, y, iw * scale, ih * scale);
+          lastDrawnIndex = index;
+        }
+
+        drawCurrentFrame = function() {
+          drawFrame(Math.round(frameObj.frame));
+        };
+        window.drawCurrentFrame = drawCurrentFrame;
+
+        // Two-phase high-priority frame loading:
+        // Phase 1: Keyframes every 5th frame (1, 6, 11... 314) -> ~60 frames loaded in ~300ms!
+        const keyframeIndices = [];
+        for (let i = 1; i <= totalFrames; i += 5) {
+          keyframeIndices.push(i);
+        }
+        if (keyframeIndices[keyframeIndices.length - 1] !== totalFrames) {
+          keyframeIndices.push(totalFrames);
+        }
+
+        function loadFrame(i) {
+          if (frames[i - 1]) return;
+          const img = new Image();
+          const numStr = String(i).padStart(3, '0');
+          img.src = `assets/tab_webp/frame_${numStr}.webp`;
+          img.onload = () => {
+            loadedFrames++;
+            if (!isFirstDrawn && i === 1) {
+              isFirstDrawn = true;
+              resizeCanvas();
+            }
+            const currentTarget = Math.round(frameObj.frame);
+            if (Math.abs(currentTarget - (i - 1)) <= 4 || Math.abs(currentTarget - lastDrawnIndex) > Math.abs(currentTarget - (i - 1))) {
+              drawCurrentFrame();
+            }
+          };
+          frames[i - 1] = img;
+        }
+
+        // Phase 1: Keyframes loaded first
+        keyframeIndices.forEach(i => loadFrame(i));
+
+        // Phase 2: All intermediate frames
+        for (let i = 1; i <= totalFrames; i++) {
+          loadFrame(i);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // GSAP ScrollTrigger Sequence
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+
+          // Part 1 Canvas frame scrub: Tablet falls towards water surface (Frames 0 to 145)
+          gsap.fromTo(frameObj,
+            { frame: 0 },
+            {
+              frame: 145,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#s-capsule',
+                start: 'top top',
+                endTrigger: '#meet-steps-track',
+                end: 'top top',
+                scrub: true,
+                onUpdate: () => {
+                  drawCurrentFrame();
+                }
+              }
+            }
+          );
+
+          // Bento Feature Cards Stagger & Delivery Steps handled below in Section 3 section
+        }
+      }
+
+      // 7. Typography & Heading Text Split Animations (Exact Source Script 13 + Webflow t-b51a3b60)
+      if (typeof SplitText !== 'undefined' && typeof gsap !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger, SplitText);
+
+        function createScrollTrigger(triggerElement, timeline) {
+          ScrollTrigger.create({
+            trigger: triggerElement,
+            start: "top 95%",
+            onEnter: () => timeline.play(),
+            onEnterBack: () => timeline.play()
+          });
+          if (typeof ScrollTrigger !== 'undefined' && ScrollTrigger.isInViewport(triggerElement, 0.15)) {
+            timeline.play();
+          }
+        }
+
+        // [text-split]: Character scramble/randomize dissolve on entering viewport
+        document.querySelectorAll("[text-split]").forEach((el) => {
+          const split = new SplitText(el, { type: "chars, words, lines" });
+          const tl = gsap.timeline({ paused: true });
+
+          gsap.set(split.chars, { autoAlpha: 0 });
+
+          tl.fromTo(
+            split.chars,
+            { autoAlpha: 0 },
+            {
+              autoAlpha: 1,
+              duration: 0.4,
+              ease: "power2.out",
+              stagger: {
+                each: 0.02,
+                from: "random",
+              },
+            }
+          );
+
+          createScrollTrigger(el, tl);
+        });
+
+        // --------------------------------------------------------------------
+        // Dedicated Hero Entrance Sequence (Synced with Skiper9 Reveal)
+        // --------------------------------------------------------------------
+        const h1_1 = document.getElementById('h1-1');
+        const h1_2 = document.getElementById('h1-2');
+        const heroSubtitle = document.querySelector('[subtitle]');
+        const heroBtn = document.querySelector('[hero-btn]');
+        const tabletWrap = document.getElementById('tablet-3d-container');
+
+        let splitH1_1 = null, splitH1_2 = null, splitSub = null;
+
+        if (h1_1) {
+          splitH1_1 = new SplitText(h1_1, { type: "chars, words, lines" });
+          gsap.set(splitH1_1.chars, { autoAlpha: 0 });
+          gsap.set(h1_1, { opacity: 1 });
+        }
+        if (h1_2) {
+          splitH1_2 = new SplitText(h1_2, { type: "chars, words, lines" });
+          gsap.set(splitH1_2.chars, { autoAlpha: 0 });
+          gsap.set(h1_2, { opacity: 1 });
+        }
+        if (heroSubtitle) {
+          splitSub = new SplitText(heroSubtitle, { type: "words, lines", linesClass: "split-line" });
+          gsap.set(splitSub.words, { y: "110%", opacity: 0 });
+          gsap.set(heroSubtitle, { opacity: 1 });
+        }
+        if (heroBtn) {
+          gsap.set(heroBtn, { autoAlpha: 0, opacity: 1 });
+        }
+
+        let heroAnimated = false;
+        window.playHeroTextAnimation = function() {
+          if (heroAnimated) return;
+          heroAnimated = true;
+
+          const heroTL = gsap.timeline();
+          window.heroEntranceTL = heroTL;
+
+          // 1. "Fertilizer, Reinvented." character scramble dissolve
+          // Fires as Left Stair Columns 1 & 2 sweep up into ceiling
+          if (splitH1_1 && splitH1_1.chars.length) {
+            heroTL.fromTo(splitH1_1.chars,
+              { autoAlpha: 0 },
+              {
+                autoAlpha: 1,
+                duration: 0.55,
+                ease: "power2.out",
+                stagger: { each: 0.022, from: "random" }
+              },
+              0.35
+            );
+          }
+
+          // 2. 3D Tablet Centerpiece: Rise From Base (where it goes on scroll down)
+          heroTL.add(() => {
+            if (typeof window.playTabletEntranceAnimation === 'function') {
+              window.playTabletEntranceAnimation();
+            }
+          }, 0.35);
+
+          // 3. "For Your Crops. / For the Planet." character scramble reveal
+          // Fires as Right Stair Columns 4 & 5 lift up
+          if (splitH1_2 && splitH1_2.chars.length) {
+            heroTL.fromTo(splitH1_2.chars,
+              { autoAlpha: 0 },
+              {
+                autoAlpha: 1,
+                duration: 0.55,
+                ease: "power2.out",
+                stagger: { each: 0.022, from: "random" }
+              },
+              0.75
+            );
+          }
+
+          // 4. Hero Subtitle words rise from line mask
+          if (splitSub && splitSub.words.length) {
+            heroTL.fromTo(splitSub.words,
+              { y: "110%", opacity: 0 },
+              {
+                y: "0%",
+                opacity: 1,
+                duration: 0.65,
+                stagger: 0.018,
+                ease: "power2.out"
+              },
+              1.05
+            );
+          }
+
+          // 5. Hero CTA Button fade and spring into view
+          if (heroBtn) {
+            heroTL.fromTo(heroBtn,
+              { autoAlpha: 0, y: 15 },
+              { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" },
+              1.30
+            );
+          }
+        };
+
+        // If preloader already requested hero play or preloader isn't active, play immediately!
+        if (window.__heroShouldPlay || !window.isPreloaderActive) {
+          window.playHeroTextAnimation();
+        }
+
+        // [text-split-delay]: Delayed character reveal for remaining sections (excluding Hero)
+        document.querySelectorAll("[text-split-delay]").forEach((el) => {
+          if (el.id === 'h1-1' || el.id === 'h1-2') return; // Handled exclusively by hero entrance
+          const delayValue = parseFloat(el.getAttribute("text-split-delay")) || 0;
+          const split = new SplitText(el, { type: "chars, words, lines" });
+          const tl = gsap.timeline({ paused: true });
+
+          gsap.set(split.chars, { autoAlpha: 0 });
+
+          tl.fromTo(
+            split.chars,
+            { autoAlpha: 0 },
+            {
+              autoAlpha: 1,
+              duration: 0.35,
+              ease: "power2.out",
+              stagger: {
+                each: 0.02,
+                from: "random",
+              },
+              delay: delayValue,
+            }
+          );
+
+          createScrollTrigger(el, tl);
+        });
+
+        // Pre-split all [card-inner-text] elements into masked words (Webflow t-b51a3b60)
+        const cardSplits = [];
+        document.querySelectorAll("[card-inner-text]").forEach((el) => {
+          const split = new SplitText(el, { type: "words, lines", linesClass: "split-line" });
+          gsap.set(split.words, { y: "110%", opacity: 0 });
+          cardSplits.push({ el, split });
+        });
+
+        // ====================================================================
+        // Section 3: Dual Headlines Animation (Desktop & Mobile)
+        // ====================================================================
+        const capsuleSec = document.querySelector('.capsule');
+        const capsuleStartText = document.querySelector('.capsule-start-text');
+        const capsuleFirstH = document.querySelector('.capsule-first-heading');
+        const capsuleSecondBlock = document.querySelector('.capsule-second-block');
+        const capsuleSecondMob = document.querySelector('.capsule-second-heading.step-2-mobile');
+        const capsuleCardsWrap = document.querySelector('.capsule-cards-wrap');
+        const capsuleCardsRail = document.querySelector('.capsule-cards-new');
+        const bentoCards = document.querySelectorAll('.capsule-card-new');
+
+        if (capsuleSec && capsuleStartText) {
+          // 1. Heading 1 Character Scramble / Dissolve Reveal
+          const h1Text = capsuleFirstH ? capsuleFirstH.querySelector('h2') : null;
+          if (h1Text) {
+            const splitH1 = new SplitText(h1Text, { type: "chars, words" });
+            const tlH1 = gsap.timeline({ paused: true });
+            gsap.set(splitH1.chars, { autoAlpha: 0 });
+            tlH1.fromTo(splitH1.chars,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: 0.45, ease: "power2.out", stagger: { each: 0.02, from: "random" } }
+            );
+
+            ScrollTrigger.create({
+              trigger: capsuleStartText,
+              start: "top 80%",
+              onEnter: () => tlH1.play(),
+              onEnterBack: () => tlH1.play()
+            });
+            if (ScrollTrigger.isInViewport(capsuleStartText, 0.15)) {
+              tlH1.play();
+            }
+          }
+
+          // 2. Heading 2 Character Scramble + Subtitle Words Mask + Button Reveal (Desktop)
+          const h2Text = capsuleSecondBlock ? capsuleSecondBlock.querySelector('h2') : null;
+          const h2Sub = capsuleSecondBlock ? capsuleSecondBlock.querySelector('[animate="better-way"]') : null;
+          const h2Btn = capsuleSecondBlock ? capsuleSecondBlock.querySelector('[animate="better-way-btn"]') : null;
+
+          if (h2Text) {
+            const splitH2 = new SplitText(h2Text, { type: "chars, words" });
+            const tlH2 = gsap.timeline({ paused: true });
+            gsap.set(splitH2.chars, { autoAlpha: 0 });
+            tlH2.fromTo(splitH2.chars,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: 0.45, ease: "power2.out", stagger: { each: 0.02, from: "random" } },
+              0.1
+            );
+
+            if (h2Sub) {
+              const splitSub = new SplitText(h2Sub, { type: "words, lines", linesClass: "split-line" });
+              tlH2.fromTo(splitSub.words,
+                { y: "110%", opacity: 0 },
+                { y: "0%", opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.015 },
+                0.25
+              );
+            }
+            if (h2Btn) {
+              tlH2.fromTo(h2Btn,
+                { autoAlpha: 0, scale: 0.95 },
+                { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power2.out" },
+                0.4
+              );
+            }
+
+            ScrollTrigger.create({
+              trigger: capsuleStartText,
+              start: "top 80%",
+              onEnter: () => tlH2.play(),
+              onEnterBack: () => tlH2.play()
+            });
+            if (ScrollTrigger.isInViewport(capsuleStartText, 0.15)) {
+              tlH2.play();
+            }
+          }
+
+          // 3. Responsive MatchMedia: Mobile Sequential Crossfade vs Desktop
+          ScrollTrigger.matchMedia({
+            // Mobile & Tablet (< 992px)
+            "(max-width: 991px)": function() {
+              const mobHeadingsTl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: capsuleStartText,
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: true
+                }
+              });
+
+              const capsuleHeadingEl = document.querySelector('.capsule-heading');
+
+              if (capsuleFirstH) {
+                // Heading 1 fades out first
+                mobHeadingsTl.to(capsuleFirstH, { autoAlpha: 0, y: -20, ease: "power1.out", duration: 0.12 }, 0.02);
+              }
+              if (capsuleSecondMob) {
+                // Heading 2 fades in after Heading 1 is gone
+                mobHeadingsTl.fromTo(capsuleSecondMob,
+                  { autoAlpha: 0, y: 20 },
+                  { autoAlpha: 1, y: 0, ease: "power1.out", duration: 0.10 },
+                  0.14
+                );
+                // Heading 2 stays visible, then fades out completely
+                mobHeadingsTl.to(capsuleSecondMob,
+                  { autoAlpha: 0, y: -20, ease: "power1.in", duration: 0.10 },
+                  0.28
+                );
+              }
+              if (capsuleHeadingEl) {
+                // Ensure the entire sticky container disappears completely
+                mobHeadingsTl.to(capsuleHeadingEl,
+                  { autoAlpha: 0, duration: 0.06 },
+                  0.34
+                );
+              }
+              // Pad timeline to 1.0 so timeline duration matches 100% of scrollTrigger distance
+              mobHeadingsTl.set({}, {}, 1.0);
+            }
+          });
+        }
+
+        // ====================================================================
+        // Section 3: Bento Feature Cards Strip (Right-to-Left Scrub)
+        // ====================================================================
+        if (capsuleCardsWrap && capsuleCardsRail && bentoCards.length) {
+          const calcCardRailTravel = () => {
+            const lastCard = bentoCards[bentoCards.length - 1];
+            if (lastCard) {
+              return Math.max(window.innerWidth * 0.9, (lastCard.offsetLeft + lastCard.offsetWidth) - (window.innerWidth * 0.35));
+            }
+            return window.innerWidth * 1.2;
+          };
+
+          // Horizontal strip: comes from the right and scrubs to the left
+          gsap.fromTo(capsuleCardsRail,
+            { x: () => window.innerWidth * 0.7 },
+            {
+              x: () => -calcCardRailTravel(),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: capsuleCardsWrap,
+                start: 'top 65%',
+                end: 'bottom 10%',
+                scrub: 1,
+                invalidateOnRefresh: true
+              }
+            }
+          );
+
+          // Card inner text reveals
+          bentoCards.forEach((card) => {
+            const innerTexts = card.querySelectorAll('[card-inner-text]');
+            innerTexts.forEach((txtEl) => {
+              const split = new SplitText(txtEl, { type: 'words, lines', linesClass: 'split-line' });
+              gsap.fromTo(split.words,
+                { y: '110%', opacity: 0 },
+                {
+                  y: '0%',
+                  opacity: 1,
+                  duration: 0.5,
+                  stagger: 0.015,
+                  ease: 'power2.out',
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                  }
+                }
+              );
+            });
+          });
+        }
+
+        // ====================================================================
+        // Section 3: Meet the Tablet™ Master Synchronized Track
+        // Syncs: Top Watermark + Bottom Steps Rail + Canvas Video Frames (120 -> 313)
+        // ====================================================================
+        const meetTrack = document.querySelector('#meet-steps-track');
+        const meetTabletSec = document.querySelector('.meet-the-tablet-new');
+        const stepsRail = document.querySelector('#steps-rail');
+        const stepCards = document.querySelectorAll('.meet-tablet-step');
+
+        if (meetTrack && meetTabletSec && stepsRail && stepCards.length) {
+          const calcStepsRail = () => {
+            const winW = window.innerWidth;
+            const card1 = stepCards[0];
+            const card4 = stepCards[stepCards.length - 1];
+            const card1W = card1.offsetWidth || 340;
+            const card4W = card4.offsetWidth || 340;
+            // Card 1 starts dead center in the viewport
+            const startX = (winW - card1W) / 2 - card1.offsetLeft;
+            // Card 4 ends dead center in the viewport
+            const endX = (winW - card4W) / 2 - card4.offsetLeft;
+            return { startX, endX };
+          };
+
+          const meetMasterTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: meetTrack,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.6,
+              invalidateOnRefresh: true
+            }
+          });
+
+          // 1. Watermark: Enters smoothly from below in first 8%, stays pinned, holds until handoff
+          meetMasterTl.fromTo(meetTabletSec,
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, ease: 'power2.out', duration: 0.08 },
+            0
+          );
+          meetMasterTl.to(meetTabletSec, { opacity: 1, duration: 0.88 }, 0.08);
+          // Instant smooth handoff right as Section 4 enters (0.96 -> 1.00)
+          meetMasterTl.to(meetTabletSec,
+            { opacity: 0, y: -20, ease: 'power1.in', duration: 0.04 },
+            0.96
+          );
+
+          // 2. Horizontal Steps Rail (Left to Right Scrub):
+          // Scrubs Card 1 -> Card 2 -> Card 3 -> Card 4 between 0.05 and 0.72 of the scroll track!
+          meetMasterTl.fromTo(stepsRail,
+            { x: () => calcStepsRail().startX },
+            {
+              x: () => calcStepsRail().endX,
+              ease: 'power1.inOut',
+              duration: 0.67
+            },
+            0.05
+          );
+          // READING HOLD: Card 4 rests dead center from 0.72 to 0.96 (comfortable reading runway)
+          meetMasterTl.to(stepsRail,
+            { x: () => calcStepsRail().endX, duration: 0.24 },
+            0.72
+          );
+          // Instant smooth handoff into Section 4 right at 0.96 -> 1.00 (zero dead space)
+          meetMasterTl.to(stepsRail,
+            { opacity: 0, y: -15, ease: 'power1.in', duration: 0.04 },
+            0.96
+          );
+
+          // 3. Canvas Video Frame-to-Frame Sync:
+          meetMasterTl.fromTo(frameObj,
+            { frame: 145 },
+            {
+              frame: 313,
+              ease: 'none',
+              duration: 0.67,
+              immediateRender: false,
+              onUpdate: () => {
+                drawCurrentFrame();
+              }
+            },
+            0.05
+          );
+          // READING HOLD (0.72 to 1.00): Holds frame 313 (crystal-clear water)
+          meetMasterTl.to(frameObj,
+            {
+              frame: 313,
+              duration: 0.28,
+              onUpdate: () => {
+                drawCurrentFrame();
+              }
+            },
+            0.72
+          );
+        }
+
+        // Section 4: Green Lines Expand Laser Animation (Webflow t-f03374aa)
+        const numberLines = document.querySelectorAll('.numbers .green-line');
+        if (numberLines.length) {
+          gsap.utils.toArray('.numbers .green-line').forEach((line) => {
+            gsap.fromTo(line,
+              { width: '0%' },
+              {
+                width: '100%',
+                duration: 1.2,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: line.closest('.number-item'),
+                  start: 'top 85%',
+                  toggleActions: 'play none none none'
+                }
+              }
+            );
+          });
+        }
+
+        // Section 4: Numbers and Metric text rise animation
+        document.querySelectorAll('.numbers [numberstext]').forEach((el) => {
+          const splitNum = new SplitText(el, { type: "words, lines", linesClass: "split-line" });
+          gsap.fromTo(splitNum.words,
+            { y: "100%", opacity: 0 },
+            {
+              y: "0%",
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.02,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: el.closest('.number-item') || el,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+              }
+            }
+          );
+        });
+
+        // ====================================================================
+        // Section 5: Cleaner for the Planet — Without the Carbon Cost (#s-carbon)
+        // ====================================================================
+        const carbonSec = document.querySelector('#s-carbon');
+        if (carbonSec) {
+          const carbonH2 = carbonSec.querySelector('h2');
+          if (carbonH2) {
+            const splitCarbonH2 = new SplitText(carbonH2, { type: "chars, words" });
+            gsap.fromTo(splitCarbonH2.chars,
+              { autoAlpha: 0 },
+              {
+                autoAlpha: 1,
+                duration: 0.5,
+                ease: "power2.out",
+                stagger: { each: 0.015, from: "random" },
+                scrollTrigger: {
+                  trigger: carbonSec,
+                  start: "top 75%",
+                  toggleActions: "play none none reverse"
+                }
+              }
+            );
+          }
+
+          const carbonDesc = carbonSec.querySelector('.carbon-description');
+          if (carbonDesc) {
+            gsap.fromTo(carbonDesc,
+              { y: 35, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.7,
+                delay: 0.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: carbonSec,
+                  start: "top 70%",
+                  toggleActions: "play none none reverse"
+                }
+              }
+            );
+          }
+
+          const potatoImg = carbonSec.querySelector('.potato-img');
+          if (potatoImg) {
+            gsap.fromTo(potatoImg,
+              { y: "-8%" },
+              {
+                y: "8%",
+                ease: "none",
+                scrollTrigger: {
+                  trigger: carbonSec,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1.2
+                }
+              }
+            );
+          }
+        }
+
+        // ====================================================================
+        // Section 6: For Better Plants. For Healthier Animals. (#products)
+        // ====================================================================
+        const productsSec = document.querySelector('#products');
+        if (productsSec) {
+          const prodH2 = productsSec.querySelector('h2');
+          if (prodH2) {
+            const splitProdH2 = new SplitText(prodH2, { type: "words, lines", linesClass: "split-line" });
+            gsap.fromTo(splitProdH2.words,
+              { y: "100%", opacity: 0 },
+              {
+                y: "0%",
+                opacity: 1,
+                duration: 0.75,
+                stagger: 0.025,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: productsSec,
+                  start: "top 80%",
+                  toggleActions: "play none none reverse"
+                }
+              }
+            );
+          }
+
+          const productItems = productsSec.querySelectorAll('.product-item');
+          if (productItems.length) {
+            gsap.fromTo(productItems,
+              { y: 60, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: productsSec.querySelector('.products-items') || productsSec,
+                  start: "top 82%",
+                  toggleActions: "play none none reverse"
+                }
+              }
+            );
+          }
+        }
+
+      }
+    
+      // ========================================================================
+      // Section 7-10: Splide, Map Markers, and New Section Animations
+      // ========================================================================
+      
+      // Wire ALL [apply="open"] buttons to open early-access contact drawer
+      document.querySelectorAll('[apply="open"]').forEach(btn => {
+        btn.addEventListener('click', openContact);
+      });
+
+      // Splide Community Slider
+      function initSplideSlider() {
+        const splideEl = document.querySelector('.splide--posts');
+        if (!splideEl || typeof Splide === 'undefined') return;
+        try {
+          const slider = new Splide(splideEl, {
+            perPage: 2.5,
+            perMove: 1,
+            focus: 'left',
+            type: 'loop',
+            gap: '1.69em',
+            arrows: true,
+            pagination: false,
+            speed: 800,
+            dragAngleThreshold: 30,
+            autoWidth: false,
+            rewind: false,
+            updateOnMove: true,
+            trimSpace: false,
+            breakpoints: {
+              991: { perPage: 1.5, gap: '1.2em' },
+              767: { perPage: 1.2, gap: '1em' },
+              479: { perPage: 1, gap: '0.8em' }
+            }
+          });
+          slider.mount();
+        } catch (err) {
+          console.warn('Splide mount error:', err);
+        }
+      }
+      initSplideSlider();
+
+      // Interactive Map Markers (Touch/Click/Hover)
+      const mapMarkers = document.querySelectorAll('.location-hover');
+      mapMarkers.forEach(marker => {
+        marker.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const isActive = marker.classList.contains('active');
+          mapMarkers.forEach(m => m.classList.remove('active'));
+          if (!isActive) marker.classList.add('active');
+        });
+      });
+      document.addEventListener('click', function() {
+        mapMarkers.forEach(m => m.classList.remove('active'));
+      });
+
+      // GSAP Animations for Trials, Community, CTA
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        // Map pins entrance
+        gsap.from('.location-hover', {
+          scrollTrigger: {
+            trigger: '.field-trials-map',
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+          },
+          scale: 0,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.6,
+          ease: 'back.out(2)'
+        });
+
+        // CTA block collage stagger
+        gsap.from('.cta-img-wrap img', {
+          scrollTrigger: {
+            trigger: '.cta-block',
+            start: 'top 75%',
+            toggleActions: 'play none none none'
+          },
+          y: 40,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: 'power2.out'
+        });
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

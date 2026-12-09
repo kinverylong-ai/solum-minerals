@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#22261c"/>
+  
+  <g fill="#e4e8dc" transform="translate(50,50)">
+    <!-- Top leaf facet -->
+    <path d="M0,-40 C14,-25 18,-10 0,0 C-18,-10 -14,-25 0,-40 Z" fill="#f5ebdf"/>
+    <!-- Bottom-right leaf facet -->
+    <path d="M34,20 C22,20 10,12 0,0 C8,-16 23,-12 34,20 Z" fill="#c4ceb4"/>
+    <!-- Bottom-left leaf facet -->
+    <path d="M-34,20 C-23,-12 -8,-16 0,0 C-10,12 -22,20 -34,20 Z" fill="#9aa882"/>
+    <!-- Center aperture ring -->
+    <circle cx="0" cy="0" r="4" fill="#22261c"/>
+  </g>
+
+</svg>
